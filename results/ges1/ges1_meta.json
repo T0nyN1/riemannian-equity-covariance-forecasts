@@ -1,0 +1,68 @@
+{
+ "prereg_sha256": "4fce7a82749130cd9a774da5228f375411e8d49620504c31c89040d8466736fb",
+ "zips": {
+  "nss-data.zip": {
+   "bytes": 1258981,
+   "sha256": "e926831d1c20428530ae03fb06e73679d7940737d961ffe1bedd22b93a899515"
+  },
+  "cv-files.zip": {
+   "bytes": 532716,
+   "sha256": "60782e7387ac5150b73dccb58da6e78f4cb4d33f0f9438829b70d853eeb8212d"
+  }
+ },
+ "run_at": "2026-12-25 02:43:12",
+ "dropped": [],
+ "checks": {
+  "A": {
+   "all_pd": true,
+   "r2_over_rv": [
+    1.046,
+    0.955,
+    0.873,
+    0.839,
+    0.804
+   ],
+   "min_eigenvalue": 0.04018070204353097,
+   "scaled_to_percent": false,
+   "ordering": "lower_by_column",
+   "non_pd_under_stated_ordering": 0,
+   "days": 2242,
+   "dates_increasing": true,
+   "ok": true
+  },
+  "B": {
+   "all_pd": true,
+   "r2_over_rv": [
+    0.898,
+    0.983,
+    0.834,
+    0.837,
+    0.8
+   ],
+   "min_eigenvalue": 0.03486887642567925,
+   "scaled_to_percent": false,
+   "ordering": "lower_by_column",
+   "non_pd_under_stated_ordering": 0,
+   "days": 2242,
+   "dates_increasing": true,
+   "ok": true
+  },
+  "C": {
+   "all_pd": true,
+   "r2_over_rv": [
+    1.005,
+    0.895,
+    0.978,
+    0.984,
+    1.029
+   ],
+   "min_eigenvalue": 0.05799438455831715,
+   "scaled_to_percent": false,
+   "ordering": "upper_by_column",
+   "non_pd_under_stated_ordering": 0,
+   "days": 2156,
+   "dates_increasing": true,
+   "ok": true
+  }
+ }
+}

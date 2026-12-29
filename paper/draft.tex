@@ -1,0 +1,1736 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{threeparttable}
+\usepackage{graphicx}
+\usepackage{pgfplots}
+\usepackage{pgfplotstable}
+\usepgfplotslibrary{groupplots}
+\pgfplotsset{compat=1.18}
+\usepackage[round,authoryear]{natbib}
+\usepackage[colorlinks=true,linkcolor=black,citecolor=black,urlcolor=black]{hyperref}
+\usepackage{microtype}
+
+\definecolor{cblue}{HTML}{0072B2}
+\definecolor{cred}{HTML}{D55E00}
+\definecolor{cgreen}{HTML}{009E73}
+
+\newtheorem{proposition}{Proposition}
+\newtheorem{corollary}{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}{Remark}
+
+\DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator{\E}{E}
+\newcommand{\dai}{d_{\mathrm{AI}}}
+\newcommand{\dle}{d_{\mathrm{LE}}}
+\newcommand{\dbw}{d_{\mathrm{BW}}}
+\newcommand{\aideclaration}{The author used Claude (Anthropic) throughout this work: to search and
+summarise the literature, to derive and check the propositions, to write and run the code of the
+data analysis and the simulations, and to draft and edit the manuscript. The author directed the
+research, reviewed the content and takes full responsibility for it.}
+
+\title{Evaluating Riemannian covariance forecasts with noisy proxies:\\
+intrinsic distances, level bias and forecast shape}
+\author{Yi Ni\thanks{This version: 28 December 2026. First version: 19 November 2026.}\\
+Carnegie Mellon University}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+\noindent
+Forecasts of covariance matrices built on the Riemannian geometry of the positive-definite cone are often
+ranked by the intrinsic distance between the forecast and a realized covariance matrix. We show that
+these distances are not robust to noise in the realized covariance matrix. Under the affine-invariant and
+Log-Euclidean distances, the optimal forecast against an unbiased noisy proxy has a smaller determinant than
+the true covariance matrix; for a Wishart proxy the affine-invariant optimum is the true matrix scaled by a known
+constant $c(N,m)<1$ that depends on the number of assets $N$ and the number of returns $m$. Geometric averages of past
+proxies share this downward bias, which QLIKE penalises. In six pre-specified tests on US and
+Chinese equities, geometric smoothers have a lower loss than arithmetic smoothing under their own distance
+and a higher QLIKE. Dividing by $c(N,m)$ removes 64--76\% of the QLIKE gap in the main samples and less with
+one-minute proxies. A published geodesic smoother shows the same reversal on public data; published
+neural-network forecasts, contrary to our pre-specified prediction, do not. After level correction,
+affine-invariant smoothing has a small advantage in one of two pre-specified tests. Rankings by QLIKE also
+depend on the proxy: against daily returns the published smoother has the lower QLIKE ($\lvert t\rvert$
+between 2.5 and 3.0). Intrinsic distances should be reported together with a robust loss and the level of
+each forecast.
+\end{abstract}
+
+\noindent\textbf{Keywords:} covariance forecasting; realized covariance; symmetric positive-definite
+manifold; affine-invariant metric; Log-Euclidean metric; robust loss functions; QLIKE.
+
+\section{Introduction}
+
+A growing literature forecasts covariance matrices with tools from the Riemannian geometry of
+symmetric positive-definite (SPD) matrices: exponential smoothing along affine-invariant
+geodesics \citep{matsubara2026}, geodesic regression in Log-Euclidean and affine-invariant
+coordinates \citep{camara2026}, GARCH-type dynamics on the manifold \citep{han2022}, factor
+models under the Bures--Wasserstein metric \citep{huang2026}, and heterogeneous
+autoregressions and neural networks that operate on SPD matrices \citep{bucci2024}. These
+methods produce positive-definite forecasts by construction and report gains over Euclidean
+competitors. The gains are often measured with the distance of the geometry itself, the
+affine-invariant (AIRM), Log-Euclidean (LE) or Bures--Wasserstein (BW) distance between the
+forecast and a realized covariance matrix.
+
+A realized covariance matrix is a noisy proxy for the latent conditional covariance. For
+univariate volatility \citet{patton2011} characterised the loss functions that rank forecasts in
+the same order whether they are scored against the proxy or against the latent variance, and
+\citet{laurent2013} extended the result to matrices. The robust losses are of Bregman type; the
+squared error of the logarithm and of the standard deviation are not among them, and both favour
+forecasts that are too low. The intrinsic distances reduce to exactly these two losses when
+$N=1$. \citet{hoga2023} show that the exactly robust losses are the Bregman losses. Among
+Bregman divergences the only one that is invariant under congruence is the log-determinant
+divergence \citep[Proposition~4.3]{lecha2026}, which is QLIKE up to terms that do not involve
+the forecast.
+
+This paper asks how much of the reported advantage of geometric covariance forecasts comes from
+the evaluation. It makes three contributions.
+
+First, we derive what noise in the proxy implies for forecast evaluation with intrinsic distances. For any unbiased, non-degenerate proxy, the forecast that minimises expected
+AIRM or LE loss has a determinant equal to the geometric mean of the proxy's determinant, which
+is below the determinant of the truth (Proposition~\ref{prop:det}). When the noise is
+orthogonally invariant the AIRM-optimal forecast is the truth times a scalar $c<1$; for a
+Wishart proxy $c(N,m)$ has a closed form (Proposition~\ref{prop:c}). With ten assets and
+twenty-one daily returns $c=0.73$: the AIRM distance prefers a forecast 27\% too low to the true
+covariance matrix. Log-Euclidean and affine-invariant smoothers are weighted geometric means
+of past proxies, so their level carries the same bias that the distances reward.
+
+Second, we test the implications in data. Six tests, whose hypotheses, statistics and thresholds were
+fixed before the forecasts were scored (Section~\ref{sec:protocol}), cover US industry and size--value
+portfolios from 1926 to 2026 with $N$ from 5 to 36, Chinese A-share portfolios and stocks from 1997
+to 2026, A-share one-minute data, and the realized covariance matrices of fifty US stocks published
+with \citet{bucci2024}. They include one hold-out period for each market. In every test a
+geometric smoother beats arithmetic exponential smoothing under its own distance and loses under QLIKE, and no
+uncorrected geometric forecast beats the best Euclidean forecast under QLIKE. Multiplying the
+Euclidean forecast by $c(N,m)$ makes it better under AIRM and worse under QLIKE, and scoring given
+forecasts against a noisier proxy widens the intrinsic advantage and changes the QLIKE difference by less than $0.04$. The distortion depends on the sampling frequency only through $N/m$, which for thirty assets with five-minute
+returns is $0.63$, more than for ten assets with one month of daily returns. With one-minute data the
+reversal is smaller but still significant.
+
+Third, we separate level from shape. Dividing the smoother by $c(N,m)$, a constant that requires no
+estimation, removes 70--76\% of its QLIKE gap to arithmetic exponential smoothing with daily-return
+proxies, and 33--53\% of the gap of affine-invariant smoothing with one-minute proxies. What remains once the level is corrected depends on the data. With US daily-return proxies
+we find no significant advantage of the affine-invariant shape. With the realized covariance
+matrices of fifty US stocks it has one ($t=-6.9$), worth $0.006$ in QLIKE per asset, whereas the
+uncorrected smoother loses $0.17$ to arithmetic smoothing, all of it through its level.
+
+Two further tests use published methods. For the neural-network
+forecasts published with \citet{bucci2024} we compare networks that differ only in the training loss,
+and the predicted reversal does not appear (Section~\ref{sec:bpz}). Networks trained with a
+Log-Euclidean loss have a lower level on average than networks trained with squared error, as the
+theory implies, but they have the lower loss under the squared Log-Euclidean distance and under QLIKE,
+and they remain better after the level of both is corrected. An intrinsic distance and QLIKE can therefore agree when forecasts differ by more than their level, and a robust loss is
+needed to recognise when they do. For the geodesic smoother of \citet{matsubara2026}, run with its authors' code on public
+data (Section~\ref{sec:ges}), the reversal does appear and
+correcting the level removes the whole QLIKE gap. The authors' own likelihood of daily returns, however,
+favours the geodesic smoother ($t$ between $-2.5$ and $-3.0$), because realized covariance matrices and
+daily returns imply different rescalings of the same forecast in these data, so that a QLIKE ranking also depends on the
+choice of proxy. The result is weaker under the squared Frobenius loss, where the geometric smoothers do not differ
+significantly from arithmetic smoothing in twelve of fifteen samples and are worse in three
+(Section~\ref{sec:frob}).
+
+\emph{Related literature.} Proposition~\ref{prop:c} builds on known results: the closed form is the intrinsic mean of a sample
+covariance matrix derived by \citet{smith2005}, see also \citet{zhuang2017}, and the determinant
+identity for finite samples is in \citet{arsigny2007}. We use these results to evaluate
+forecasts. The only earlier work in this direction that we are aware of is the source code of a course project by
+\citet{lu2026}: its comments state that the affine-invariant distance is not robust to noise in the proxy, and the program computes the Wishart
+constant, rescales forecasts by the mean of $\tr(H^{-1}P)/N$, and scores geodesic and arithmetic
+smoothers under both kinds of loss. No results have been released with it. \citet{kapse2026} reports
+three closed-form forecasts, built in the logarithmic domain for twenty US stocks, that have lower AIRM
+and LE distances to the realized covariance matrix than Ledoit--Wolf shrinkage and a higher QLIKE,
+without relating this to noise in the proxy. Similar effects have been noted in estimation. In diffusion
+tensor imaging, \citet{pasternak2010} report that averaging noisy tensors in the Log-Euclidean
+metric introduces estimation bias and find the Euclidean metric appropriate under measurement noise.
+\citet{galkin2026} notes that geometric averages of sample covariance matrices understate
+portfolio risk and corrects a Karcher mean with the same Wishart expectation of the
+log-determinant. Neither paper scores forecasts with the intrinsic distance. For univariate
+volatility, \citet{tokajuk2026} find that differences between training losses shrink once the
+levels of the forecasts are aligned.
+
+The closest paper is \citet{matsubara2026}. On five US stocks a heterogeneous autoregression
+for variances and correlations (HAR-DRD) has the lowest loss
+on all three statistical metrics they consider, including the AIRM distance, although its
+advantage over affine-invariant smoothing under the Frobenius distance is not significant.
+Affine-invariant smoothing beats arithmetic EWMA under the AIRM and the unsquared Frobenius
+distance and ties with it under the Gaussian likelihood, and the minimum-variance portfolios of
+the four methods do not differ significantly. We explain why the intrinsic ranking can favour
+geometric methods in the first place, predict the size of the effect from $N$ and $m$, and separate
+level from shape.
+
+\section{Intrinsic distances and noisy proxies}\label{sec:theory}
+
+\subsection{Setting}
+
+Let $\Sigma$ be the $N\times N$ conditional covariance matrix of a return vector, and let $P$
+be a proxy for it, for example the realized covariance matrix built from $m$ returns. We assume
+that $P$ is positive definite almost surely, unbiased, $\E[P]=\Sigma$, and not degenerate. A
+forecast $H$ is scored by a loss $L(H,P)$. We consider losses that identify the truth when it is
+observed: $L(H,\Sigma)$ is uniquely minimised at $H=\Sigma$. Following \citet{patton2011} and
+\citet{laurent2013}, such a loss is \emph{robust} if, for every unbiased proxy $P$, the expected loss
+$\E[L(H,P)]$ ranks any two forecasts in the same order as $L(H,\Sigma)$. The expected value of a robust
+loss is therefore uniquely minimised at $H=\Sigma$ for every unbiased proxy with finite expected losses. This necessary
+condition is the one that the intrinsic distances violate; under regularity conditions it is also
+sufficient \citep{laurent2013,hoga2023}.
+
+We consider three intrinsic distances,
+\begin{align*}
+\dai(H,P) &= \bigl\lVert \log\bigl(P^{-1/2} H P^{-1/2}\bigr)\bigr\rVert_F, \\
+\dle(H,P) &= \lVert \log H-\log P\rVert_F, \\
+\dbw(H,P)^2 &= \tr H+\tr P-2\tr\bigl(H^{1/2} P H^{1/2}\bigr)^{1/2},
+\end{align*}
+and the QLIKE loss $L_Q(H,P)=\bigl[\log\det H+\tr(H^{-1}P)\bigr]/N$, which is robust
+\citep{patton2011,laurent2013}. QLIKE is linear in $P$, so $\E[L_Q(H,P)]=L_Q(H,\Sigma)$, and the
+expected QLIKE difference between two forecasts does not depend on how noisy the proxy is.
+
+\subsection{Results}
+
+\begin{proposition}[Determinant bias]\label{prop:det}
+Suppose $\E[d(H,P)^2]$ is finite for some $H$, and let $H^*_{\mathrm{AI}}$ and
+$H^*_{\mathrm{LE}}$ minimise $\E[\dai(H,P)^2]$ and $\E[\dle(H,P)^2]$. Then
+\[
+\log\det H^*_{\mathrm{AI}}=\log\det H^*_{\mathrm{LE}}=\E[\log\det P]<\log\det\Sigma .
+\]
+\end{proposition}
+
+The result does not depend on the distribution of $P$: whenever the proxy is noisy, the
+optimal forecast has too small a determinant under both distances, and by the same amount. Proofs are in Appendix~\ref{app:proofs}.
+
+\begin{proposition}[Optimal forecast under orthogonally invariant noise]\label{prop:c}
+Let $P=\Sigma^{1/2} Z \Sigma^{1/2}$ with $Z$ positive definite, $\E[Z]=I$, and $QZQ^\top$
+distributed as $Z$ for every orthogonal $Q$. Then $H^*_{\mathrm{AI}}=c\,\Sigma$ with
+$\log c=\E[\log\det Z]/N<0$. If $mP$ is Wishart with scale $\Sigma$ and $m\ge N$ degrees of
+freedom,
+\begin{equation}\label{eq:c}
+\log c(N,m)=\frac1N\sum_{i=1}^{N}\Bigl[\psi\Bigl(\frac{m-i+1}{2}\Bigr)-\log\frac m2\Bigr],
+\end{equation}
+where $\psi$ is the digamma function.
+\end{proposition}
+
+Equation~\eqref{eq:c} is the intrinsic mean of the sample covariance matrix under the AIRM in
+\citet[Theorem~7]{smith2005}; \citet{zhuang2017} prove the corresponding statement for complex
+Wishart matrices, and the expectation of the log-determinant is standard
+\citep{cai2015,bai2009}. The excess expected loss of the true covariance matrix over the
+optimal forecast is $N(\log c)^2$. Table~\ref{tab:c} gives values of $c$. Two approximations show what drives
+it. For $m\gg N$, $\log c\approx-(N+1)/(2m)$. For $N/m\to\gamma\in(0,1)$,
+$\log c\to[(\gamma-1)/\gamma]\log(1-\gamma)-1$, the mean log-eigenvalue of the
+Marchenko--Pastur law. The distortion is therefore a function of the ratio of assets to
+observations (Figure~\ref{fig:c}). Intraday data raise $m$, but the cross-sections used with
+intraday data are also larger.
+
+\begin{table}[t]
+\centering
+\caption{The AIRM-optimal scaling $c(N,m)$ for a Wishart proxy.}\label{tab:c}
+\begin{threeparttable}
+\begin{tabular}{lccccc}
+\toprule
+$N$ & $m=21$ & $m=63$ & $m=78$ & $m=240$ & $m=390$ \\
+\midrule
+5 & 0.855 & 0.952 & 0.961 & 0.987 & 0.992 \\
+10 & 0.726 & 0.912 & 0.929 & 0.977 & 0.986 \\
+30 & -- & 0.741 & 0.794 & 0.935 & 0.960 \\
+50 & -- & 0.546 & 0.646 & 0.892 & 0.934 \\
+\bottomrule
+\end{tabular}
+\begin{tablenotes}\footnotesize
+\item Equation~\eqref{eq:c}. $m=21$ and $63$: one and three months of daily returns; $m=78$:
+five-minute returns over a 6.5-hour session; $m=240$ and $390$: one-minute returns over a
+four-hour and a 6.5-hour session.
+\end{tablenotes}
+\end{threeparttable}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}
+\begin{axis}[width=0.8\textwidth,height=0.45\textwidth,xlabel={$N/m$},ylabel={$c(N,m)$},
+  xmin=0,xmax=0.8,ymin=0.4,ymax=1.0,legend pos=south west,legend cell align=left,
+  legend style={draw=none,font=\small},grid=major,grid style={gray!20}]
+\addplot[black,thick] table[x=gamma,y=mp,col sep=comma]{data/c_curves.csv};
+\addlegendentry{{limit $N,m\to\infty$}}
+\addplot[gray,dashed] table[x=gamma,y=N5,col sep=comma]{data/c_curves.csv};
+\addlegendentry{{$N=5$}}
+\addplot[only marks,mark=*,mark size=2.2pt,cblue] table[x=gamma,y=c,col sep=comma]{data/settings_daily.csv};
+\addlegendentry{{daily-return settings}}
+\addplot[only marks,mark=triangle*,mark size=2.8pt,cred] table[x=gamma,y=c,col sep=comma]{data/settings_intraday.csv};
+\addlegendentry{{intraday settings}}
+\end{axis}
+\end{tikzpicture}
+\caption{The closed-form scaling $c(N,m)$ against $N/m$. Markers are the settings used in
+Sections~\ref{sec:daily} and~\ref{sec:intraday}.}\label{fig:c}
+\end{figure}
+
+Equation~\eqref{eq:c} assumes Gaussian returns with a constant covariance matrix. Changes in
+volatility that are common to all assets and independent of the Gaussian shocks, and the heavy
+tails that such changes create, make the distortion larger.
+
+\begin{proposition}[Unequal weights]\label{prop:mix}
+Let $z_1,\dots,z_m$ be independent $N(0,I_N)$ vectors with $m\ge N$, and let
+$w=(w_1,\dots,w_m)$ be positive weights, independent of the $z_i$, with
+$\E[\sum_iw_i]=1$. If $P=\Sigma^{1/2}\bigl(\sum_iw_iz_iz_i^\top\bigr)\Sigma^{1/2}$ and
+$\E[\dai(H,P)^2]<\infty$ for some $H$, then $\E[P]=\Sigma$, $H^*_{\mathrm{AI}}=c_w\Sigma$, and
+$c_w\le c(N,m)$, with equality only if $w_i=1/m$ for all $i$ almost surely.
+\end{proposition}
+
+The weights can be a volatility path within the day that is common to all assets, independent
+mixing variables, which give multivariate $t$ returns, or an uncertain level of volatility for
+the day. The argument is the one \citet{telatar1999} uses for the capacity of multi-antenna
+channels: $\log\det$ is concave and the $z_i$ are exchangeable, so equal weights are best
+\citep[for exchangeable scalar variables, see][]{marshall1965}. For fixed weights that sum to one, and when
+$N/m_{\mathrm{eff}}$ is small, a second-order expansion gives $\log c_w\approx-(N+1)/(2m_{\mathrm{eff}})$ with
+$m_{\mathrm{eff}}=1/\sum_iw_i^2$, which is the first approximation above with $m$ replaced by an
+effective number of observations. In simulations with $N=10$ and $m=21$, $c$ is $0.73$ for
+Gaussian returns and $0.66$, $0.60$ and $0.55$ for multivariate $t$ returns with 8, 5 and 4
+degrees of freedom. The proposition does not cover asset volatilities that move separately,
+correlations that change within the day, volatility that depends on the return shocks, or
+microstructure noise. It also does not cover every heavy-tailed distribution: outside the class of
+scale mixtures of normals, $c$ can be larger than \eqref{eq:c}.
+
+\begin{proposition}[Pure rescaling]\label{prop:scale}
+For positive-definite $H$, $P$ and $s>0$,
+\[
+\dle(sH,P)^2-\dle(H,P)^2=\dai(sH,P)^2-\dai(H,P)^2
+=N(\log s)^2+2\log s\,(\log\det H-\log\det P).
+\]
+\end{proposition}
+
+Hence the constant rescaling of a sequence of forecasts $\{H_t\}$ that minimises average AIRM
+or LE loss against proxies $\{P_t\}$ is
+\begin{equation}\label{eq:sstar}
+\log s^*=\frac1T\sum_t\frac{\log\det P_t-\log\det H_t}{N},
+\end{equation}
+while the rescaling that minimises average QLIKE is $s_Q=\frac1T\sum_t\tr(H_t^{-1}P_t)/N$.
+Both are available in closed form, and we use their ratio $\rho=s^*/s_Q$ as a measure of the
+distortion in data. For a forecast proportional to $\Sigma$ and a Wishart proxy, $\rho=c(N,m)$.
+By the inequality of arithmetic and geometric means $\rho\le1$ for any forecast, so $\rho<1$ is
+not evidence by itself. Errors in the shape of the forecast lower $\rho$ too: only its relation
+to $c$ is informative, and $\rho<c$ mixes a noisier proxy with forecast error.
+
+\begin{proposition}[Bures--Wasserstein]\label{prop:bw}
+Let $H^*_{\mathrm{BW}}$ minimise $\E[\dbw(H,P)^2]$. Then $\tr H^*_{\mathrm{BW}}<\tr\Sigma$.
+\end{proposition}
+
+For $N=1$ this is the loss on standard deviations of \citet{patton2011}. The inequality for
+finite barycentres is in \citet{alvarez2016} and \citet{bhatia2019}. The BW distortion is
+smaller than that of AIRM and LE (Section~\ref{sec:sim}).
+
+Taking another function of the distance, such as its square root or a bounded transformation,
+does not solve the problem.
+
+\begin{proposition}[No function of the distance is robust]\label{prop:func}
+Let $0<a<b$ with $a+b=2$, and let $P$ be $a\Sigma$ or $b\Sigma$ with probability one half each,
+so that $\E[P]=\Sigma$. For every real-valued function $g$ on
+$[0,\infty)$,
+\begin{align*}
+\E[g(d(\Sigma,P))]&=\E[g(d(ab\,\Sigma,P))] &&\text{for } d=\dai \text{ and } d=\dle,\\
+\E[g(\dbw(\Sigma,P))]&=\E[g(\dbw(k\Sigma,P))] &&\text{with } k=(\sqrt a+\sqrt b-1)^2,
+\end{align*}
+and $ab<1$, $0<k<1$. Hence, if $g(d(H,\Sigma))$ is uniquely minimised at $H=\Sigma$, the truth beats
+the lower forecast $ab\,\Sigma$ (or $k\Sigma$) when $\Sigma$ is observed but only ties with it under
+this proxy. Therefore no function of these distances is a robust loss.
+\end{proposition}
+
+The two-point proxy is a counterexample to the definition; it does not say how large the distortion
+is for realistic proxies. The construction needs no smoothness of $g$. For smooth losses the result
+follows from the characterisation of robust losses as Bregman divergences
+\citep{laurent2013,hoga2023}. The affine invariance of the AIRM distance is not what causes the
+problem. QLIKE differences are also unchanged when $H$ and $P$ are replaced by $AHA^\top$ and
+$APA^\top$ for an invertible matrix $A$, that is, when the $N$ assets are replaced by $N$ linearly
+independent portfolios of them, and QLIKE is robust.
+
+\subsection{Level bias of geometric averages}
+
+Log-Euclidean exponential smoothing and the matrix-logarithm HAR produce forecasts of the
+form $H=\exp\bigl(\sum_s w_s\log P_s\bigr)$. By the argument of Proposition~\ref{prop:det},
+$\E[\log\det H]$ is a weighted average of $\E[\log\det P_s]$, which lies below
+$\log\det\Sigma_s$ by $N\lvert\log c\rvert$ in the Wishart case. For the affine-invariant
+geodesic smoother the same holds through a factorisation. Write $g(P)=\det(P)^{1/N}$ for the
+scale and $U(P)=P/g(P)$ for the shape of $P$. Then
+\begin{equation}\label{eq:split}
+\dai(A,B)^2=N\bigl[\log g(A)-\log g(B)\bigr]^2+\dai\bigl(U(A),U(B)\bigr)^2,
+\end{equation}
+and the point at $t$ on the geodesic from $A$ to $B$ has log-scale
+$(1-t)\log g(A)+t\log g(B)$ and a shape on the geodesic between $U(A)$ and $U(B)$.
+Affine-invariant smoothing therefore smooths the shape on the manifold of unit-determinant
+matrices and takes an exponentially weighted \emph{geometric} mean of the scales, and the bias enters through
+the scale.
+
+\begin{corollary}\label{cor:geo}
+Forecasts that are weighted geometric means of past proxies, in the Log-Euclidean or the
+affine-invariant sense, have a level that is too low by the amount the corresponding distance
+rewards and QLIKE penalises.
+\end{corollary}
+
+This is the mechanism behind the reversals documented below, and it gives three testable
+predictions: (i) a geometric smoother beats its arithmetic twin under its own distance and
+loses under QLIKE; (ii) multiplying any reasonable forecast by $c(N,m)$ lowers its AIRM loss
+and raises its QLIKE loss; (iii) for given forecasts, the intrinsic advantage grows with the noise in
+the target proxy, while the expected QLIKE difference does not change.
+
+\subsection{Simulation check}\label{sec:sim}
+
+We verified the propositions by simulation before turning to data. With a one-factor
+$\Sigma$ and Wishart proxies, QLIKE and the Frobenius loss rank the truth first in every
+setting. Under LE and AIRM with $m=21$ the candidates $0.95\Sigma$ and $0.9\Sigma$ and the LE,
+AIRM and BW means of the proxies all beat the truth, with paired $z$-statistics below $-67$.
+The excess loss of the truth over the best candidate, for $N=10$, is 13.6\%, 4.9\% and 1.2\%
+under LE for $m=21$, $63$ and $252$; 11.8\%, 4.2\% and 1.0\% under AIRM; and 3.5\%, 1.1\% and
+0.2\% under BW. In a dynamic simulation, Log-Euclidean smoothing beats arithmetic smoothing by
+$0.90$ in squared LE distance when scored against the proxy ($t=-75$) and loses by $1.32$ when
+scored against the true covariance matrix ($t=+118$); the QLIKE difference is $+0.110$ against
+the proxy and $+0.111$ against the truth.
+
+\section{Empirical design}\label{sec:design}
+
+\subsection{Forecasts}
+
+Time is divided into non-overlapping periods (calendar months, blocks of 21 or 63 trading days,
+or single days for intraday data). $P_t$ is the realized second-moment matrix of period $t$,
+and a forecast made at the end of period $t$ targets $P_{t+1}$ and uses data up to $t$ only.
+
+The models form a ladder in which each step changes one thing.
+\begin{itemize}
+\item \emph{L0, Euclidean and unconstrained:} an element-wise HAR on the proxies, which can
+produce indefinite forecasts.
+\item \emph{L1, repaired:} L0 with the nearest positive-definite matrix, or with shrinkage
+towards the window mean.
+\item \emph{L2, positive definite by construction, Euclidean aggregation:} arithmetic
+exponential smoothing of the proxies (EWMA), a scalar HAR, HAR on Cholesky factors, HAR on the
+matrix logarithm (LE-HAR) and its level-corrected version, and HAR-DRD.
+\item \emph{L3, intrinsic aggregation:} Log-Euclidean exponential smoothing (LE-EWMA),
+affine-invariant and Bures--Wasserstein geodesic smoothing, and a HAR in the affine-invariant
+tangent space.
+\end{itemize}
+We call five methods geometric: the four of L3 and the uncorrected LE-HAR. Following the pre-analysis notes, the
+level-corrected LE-HAR is counted with the Euclidean methods.
+A \emph{twin pair} is a geometric method and the Euclidean method that differs from it only in
+the aggregation: LE-EWMA and EWMA, affine-invariant smoothing and EWMA. Smoothing parameters
+are chosen from $\{0.05,0.1,0.2,0.3,0.5\}$ by one-step QLIKE over the trailing fitting window,
+for every method, so that no method is tuned on a non-robust loss.
+
+The benchmarks based on returns, which are not used in the intraday tests (ID-1 and US-1 in Table~\ref{tab:tests}), are
+rolling sample covariance matrices (250 and 1260 days),
+RiskMetrics smoothing, linear shrinkage and analytical nonlinear shrinkage
+\citep{ledoit2020}. From the fourth test on we add dynamic conditional correlation with nonlinear shrinkage (DCC-NL) \citep{engle2019,denard2021}
+where daily returns are the data (CF-1),
+a HAR-DRD model in log variances in the form of \citet{oh2016}, and the bias correction of
+\citet{bauer2011} for the matrix-logarithm HAR. Deviations from the original specifications are
+listed in Appendix~\ref{app:impl}.
+
+\subsection{Losses and tests}
+
+Forecasts are ranked by QLIKE. The \emph{squared} Frobenius distance is a second robust loss and
+is reported in Section~\ref{sec:frob}; the unsquared distance is not robust. The intrinsic
+distances are reported for description, divided by $N$. For a pair of forecasts we compute the
+loss difference period by period and its mean with a Newey--West $t$-statistic
+\citep{newey1987}, with 6 lags for monthly and 21-day periods, 4 for 63-day periods and 10 for
+daily periods. Because many method--loss combinations are examined, a primary test requires
+$\lvert t\rvert\ge3$; a confirmation in a second sample requires the same sign and
+$\lvert t\rvert\ge2$.
+
+\subsection{Data}\label{sec:data}
+
+\emph{US portfolios.} Daily value-weighted returns of the 5, 10, 12, 17, 30 and 49 industry
+portfolios and the 25 size and book-to-market portfolios from Kenneth French's data library,
+1 July 1926 to 30 September 2026. Columns with any missing value are dropped, which leaves 36
+of the 49 industries and 24 of the 25 size--value portfolios.
+
+\emph{Chinese A-shares, daily.} Daily prices, volumes, turnover and adjustment factors for all
+A-shares from 1996 to August 2026, originating from Tushare Pro (\url{https://tushare.pro}),
+obtained from a third-party copy and verified against the sample records in the vendor's documentation. We use three settings with $N=10$: equal-weighted portfolios of ten sectors, ten
+portfolios sorted on trading volume, and randomly formed groups of ten liquid stocks. Sectors
+are built from the industry codes of the China Securities Regulatory Commission, retrieved
+through BaoStock. Periods are blocks of 21 trading days.
+
+\emph{Chinese A-shares, intraday.} One-minute bars from 2 January 2025 to 22 July 2026 (375
+trading days, 240 one-minute open-to-close returns per day), from a third-party file that does not name its vendor. We verified them
+against the daily file for all 5,240 stocks, on the 1.93
+million stock-days with trading in both files. Aggregated volume and amount are within 0.1\%
+of the daily values on 99.8\% and
+99.7\% of stock-days, and the last one-minute close equals the daily close on 99.96\%. The daily
+high or low differs on 40\% of stock-days; we use only closes. All differences in the close
+fall on 5 January 2026, when the closing auction is missing for about half of the Shanghai
+stocks. Leaving that day out as a target changes none of the pre-specified conclusions of the
+fifth test. Three asset
+sets were formed on 31 December 2024: ten sector portfolios (P10), thirty portfolios from
+a split of each sector into three volume groups (P30), and the thirty most traded stocks priced above 20 yuan with a
+complete record (K30). Returns over $k$ minutes, $k\in\{1,2,3,5,10,15\}$, give daily proxies
+with $m=240/k$ observations. We use the fourteen combinations with $m>1.5N$.
+
+\emph{US stocks, intraday.} Daily realized covariance matrices of fifty large US stocks on 1,023
+days, the out-of-sample targets that \citet{bucci2024} publish with their
+code.\footnote{\url{https://github.com/C4ntor/GeoHAR-SPDNet}, commit \texttt{6939e53}. The
+repository carries no licence, so we do not redistribute its files; our repository contains only daily losses, traces and log-determinants.} According to their preprint the matrices are built from intraday prices and the sample ends on 1
+July 2021. The stocks are the fifty largest by market value in November 2021, so the selection
+uses later information. The preprint does not state the sampling
+frequency, so $m$ is unknown and $c(N,m)$ cannot be computed for these data.
+
+\emph{Published forecasts.} The same repository contains nineteen files of one-step forecasts for the
+same 1,023 days. Sixteen come from neural networks on SPD matrices: twelve networks with
+1, 3, 5 or 10 lags, each trained with one of three losses (mean squared error, the unsquared Frobenius
+distance and the Log-Euclidean distance), and four networks with a HAR structure, trained with the first
+or the third loss. We inferred the losses from the authors' code. The other three files are a Cholesky model, a file whose
+average loss equals that of the GO-GARCH model in the preprint, and one that we could not identify. The average
+squared Frobenius losses of six files and of the random walk agree with the preprint's Table~2 to two
+decimals, which supports the matching for these.
+Section~\ref{sec:bpz} uses the forecasts.
+
+\subsection{Protocol}\label{sec:protocol}
+
+Each of the six tests in Table~\ref{tab:tests} was preceded by a dated note that fixed the
+data, the methods, the statistics, the thresholds and the wording of the conclusions. Each was
+run once on real data after a dry run on synthetic data. The notes are published with the code, and
+Appendix~\ref{app:prereg} lists every pre-specified hypothesis with its outcome. All other comparisons in the paper are
+exploratory.
+
+Three further pre-specified tests are not in the table. CN-3 concerns only the calibrated smoother of
+Section~\ref{sec:decomp} and is described there. BPZ-1 applies the evaluation claim to the published
+forecasts of \citet{bucci2024} (Section~\ref{sec:bpz}), where its prediction failed. GES-1
+applies it to the published smoother of \citet{matsubara2026}, run with the authors' code on public
+data (Section~\ref{sec:ges}).
+
+Two samples were hold-outs in the strict sense. A-share data after 2014 were not read until
+the second A-share test. For the US, the 10- and 12-industry files were read only between July
+1963 and December 2006 until the fourth test, which used every block that lies entirely before
+July 1963 or after December 2006, and five files that had not been downloaded before.
+
+\begin{table}[t]
+\centering
+\caption{The six pre-specified tests of the evaluation claim on forecasts that we construct.}\label{tab:tests}
+\begin{threeparttable}
+\footnotesize\setlength{\tabcolsep}{4pt}
+\begin{tabular}{llllrl}
+\toprule
+Test & Data & Target periods & $N$ & Targets & Proxy \\
+\midrule
+G    & US 10, 12 industries & 1974-07 to 2006-12 & 10, 12 & 390 & month of daily returns \\
+CN-1 & A-shares, 3 settings & 2002-05 to 2014-12 & 10 & 147\tnote{a} & 21 daily returns \\
+CN-2 & A-shares, 3 settings & 2015-01 to 2026-08 & 10 & 134 & 21 daily returns \\
+CF-1 & US, 7 files & before 1963-07, after 2006-12 & 5--36 & 600; 191\tnote{b} & 21; 63 daily returns \\
+ID-1 & A-shares, 14 cells & 2025-07 to 2026-07 & 10, 30 & 253 & 16--240 intraday returns \\
+US-1 & 50 US stocks & last 901 days to 2021-07 & 50 & 901 & intraday, frequency unknown \\
+\bottomrule
+\end{tabular}
+\begin{tablenotes}\footnotesize
+\item[a] 81 for the stock groups. \item[b] 600 blocks of 21 days ($N=5,10,12$) and 191 blocks
+of 63 days ($N=17,24,30,36$). CN-2 and CF-1 use hold-out data.
+\end{tablenotes}
+\end{threeparttable}
+\end{table}
+
+\section{Evidence with daily-return proxies}\label{sec:daily}
+
+\subsection{The reversal}
+
+Table~\ref{tab:reversal} reports the loss differences of the two twin pairs in every primary
+and confirmation sample. In all fifteen samples the geometric smoother has the smaller loss
+under its own distance and the larger loss under QLIKE. The thresholds fixed in advance are met for both smoothing pairs in every sample; the smallest
+confirmation statistics are $\lvert t\rvert=2.6$ in CN-2 and $2.7$ in CN-1. Test G also specified two pairs of
+HAR models, which did not meet theirs, because one repaired indefinite forecast dominates the mean QLIKE of the Euclidean HAR
+(Appendix~\ref{app:prereg}). Figure~\ref{fig:reversal} shows the $t$-statistics for LE-EWMA.
+
+\begin{table}[t]
+\centering
+\caption{Geometric smoother minus Euclidean twin: mean loss difference and HAC $t$-statistic.}
+\label{tab:reversal}
+\begin{threeparttable}
+\footnotesize\setlength{\tabcolsep}{4pt}
+\begin{tabular}{llrrrr}
+\toprule
+ & & \multicolumn{2}{c}{LE-EWMA $-$ EWMA} & \multicolumn{2}{c}{AIRM smoothing $-$ EWMA} \\
+\cmidrule(lr){3-4}\cmidrule(lr){5-6}
+Test & Sample & LE$^2/N$ & QLIKE & AIRM$^2/N$ & QLIKE \\
+\midrule
+G    & US 10 industries    & $-0.236$ ($-6.1$) & $+0.216$ ($+7.4$) & $-0.241$ ($-6.3$) & $+0.189$ ($+6.7$) \\
+     & US 12 industries    & $-0.306$ ($-6.9$) & $+0.304$ ($+7.9$) & $-0.310$ ($-7.0$) & $+0.269$ ($+7.2$) \\
+CN-1 & sectors             & $-0.156$ ($-3.6$) & $+0.281$ ($+5.2$) & $-0.163$ ($-3.9$) & $+0.251$ ($+5.1$) \\
+     & volume groups       & $-0.121$ ($-3.1$) & $+0.184$ ($+3.3$) & $-0.138$ ($-3.7$) & $+0.178$ ($+3.5$) \\
+     & stock groups        & $-0.240$ ($-3.7$) & $+0.372$ ($+2.7$) & $-0.257$ ($-4.0$) & $+0.322$ ($+2.7$) \\
+CN-2 & sectors             & $-0.183$ ($-3.3$) & $+0.356$ ($+5.7$) & $-0.203$ ($-3.6$) & $+0.316$ ($+5.2$) \\
+     & volume groups       & $-0.176$ ($-2.6$) & $+0.280$ ($+3.0$) & $-0.205$ ($-3.1$) & $+0.257$ ($+3.4$) \\
+     & stock groups        & $-0.444$ ($-4.7$) & $+0.338$ ($+4.6$) & $-0.447$ ($-4.7$) & $+0.297$ ($+4.3$) \\
+CF-1 & 21-day blocks       & $-0.230$ ($-8.1$) & $+0.264$ ($+6.7$) & $-0.246$ ($-8.3$) & $+0.243$ ($+6.2$) \\
+     & 63-day blocks       & $-0.113$ ($-4.0$) & $+0.194$ ($+5.5$) & $-0.136$ ($-4.5$) & $+0.172$ ($+5.1$) \\
+     & US 10, 12 after 2006& $-0.176$ ($-3.9$) & $+0.371$ ($+4.4$) & $-0.196$ ($-4.3$) & $+0.339$ ($+4.2$) \\
+ID-1 & P30, 5 minutes      & $-0.783$ ($-19.9$) & $+0.752$ ($+18.7$) & $-0.783$ ($-18.4$) & $+0.686$ ($+19.1$) \\
+     & P10, 15 minutes     & $-1.231$ ($-15.2$) & $+1.324$ ($+17.0$) & $-1.165$ ($-14.3$) & $+1.101$ ($+16.7$) \\
+     & K30, 5 minutes      & $-0.873$ ($-10.6$) & $+1.134$ ($+10.8$) & $-0.878$ ($-10.6$) & $+1.049$ ($+11.0$) \\
+US-1 & 50 US stocks        & $-0.258$ ($-12.8$) & $+0.188$ ($+11.6$) & $-0.267$ ($-13.4$) & $+0.174$ ($+11.5$) \\
+\bottomrule
+\end{tabular}
+\begin{tablenotes}\footnotesize
+\item Negative values favour the geometric method. The first row of each test is the primary
+sample (threshold $\lvert t\rvert\ge3$), the others are confirmations ($\lvert t\rvert\ge2$).
+CF-1 rows pool the settings of a block length with equal weights, period by period.
+\end{tablenotes}
+\end{threeparttable}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\pgfplotstableread[col sep=comma]{data/reversal.csv}\revtable
+\begin{tikzpicture}
+\begin{axis}[width=0.82\textwidth,height=0.62\textwidth,xlabel={HAC $t$-statistic, LE-EWMA minus EWMA},
+  ytick=data,yticklabels from table={\revtable}{label},yticklabel style={font=\small},
+  xmin=-22,xmax=22,ymin=0.3,ymax=15.7,xmajorgrids,grid style={gray!20},
+  legend style={at={(0.5,-0.16)},anchor=north,legend columns=2,draw=none,font=\small,/tikz/every even column/.append style={column sep=1em}},
+  extra x ticks={-3,3},extra x tick labels={},extra x tick style={grid=major,grid style={black,dashed}}]
+\addplot[only marks,mark=*,mark size=2.4pt,cblue] table[x=t_own,y=y]{\revtable};
+\addlegendentry{{squared LE distance}}
+\addplot[only marks,mark=square*,mark size=2.4pt,cred] table[x=t_qlike,y=y]{\revtable};
+\addlegendentry{{QLIKE}}
+\end{axis}
+\end{tikzpicture}
+\caption{The metric reversal in the fifteen primary and confirmation samples of the six
+tests. Negative values favour LE-EWMA. Dashed lines mark $\pm3$.}\label{fig:reversal}
+\end{figure}
+
+The rankings change accordingly. In test G with ten industries, arithmetic EWMA is first of
+the seventeen methods that have a loss in every month under QLIKE and eighth under both intrinsic distances; LE-HAR is thirteenth
+under QLIKE and first under LE.
+
+\subsection{Tests of the level bias}
+
+Three further tests isolate the level as the source of the reversal
+(Table~\ref{tab:mechanism}).
+
+\emph{Correcting the level of LE-HAR.} Multiplying the LE-HAR forecast by a trace ratio
+estimated on past data lowers its QLIKE loss and raises its squared LE distance. The same
+model, with its level bias removed, is better by the robust loss and worse by the intrinsic
+one. The exception is the primary setting of CN-1, where the LE half has $t=+1.7$; the test passed
+in the two confirmation settings of CN-1 and in all samples of the other tests.
+
+\emph{Imposing the theoretical bias.} Multiplying the arithmetic EWMA forecast by $c(N,m)$
+from \eqref{eq:c} lowers its AIRM loss and raises its QLIKE loss in every sample where it was tested. By
+Proposition~\ref{prop:scale} the changes in squared LE
+and AIRM distance are identical.
+
+\emph{Degrading the proxy.} In CN-1, CN-2 and CF-1 (excluding the 49-industry file, as specified in advance,
+because the shorter proxy has only 42 days), replacing the target proxy by one built from the first two thirds
+of the period multiplies the intrinsic advantage of the geometric twin by $1.8$ to $2.8$ (the change has
+$t$-statistics between $-7$ and $-30$), while the QLIKE difference
+changes by less than $0.04$ and is insignificant except in the 63-day confirmation sample of
+CF-1 ($t=+2.8$ and $+2.4$).
+
+\begin{table}[t]
+\centering
+\caption{Level tests: mean loss difference and HAC $t$-statistic in the primary samples.}
+\label{tab:mechanism}
+\begin{threeparttable}
+\small
+\begin{tabular}{lrrrr}
+\toprule
+ & \multicolumn{2}{c}{LE-HAR: corrected $-$ raw} & \multicolumn{2}{c}{$c(N,m)\cdot$EWMA $-$ EWMA} \\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}
+Test, primary sample & QLIKE & LE$^2/N$ & AIRM$^2/N$ & QLIKE \\
+\midrule
+G, US 10 industries   & $-0.206$ ($-8.4$)  & $+0.140$ ($+5.2$)  & \multicolumn{2}{c}{not part of the test} \\
+CN-1, sectors         & $-0.195$ ($-5.8$)  & $+0.066$ ($+1.7$)  & $-0.175$ ($-5.5$)  & $+0.132$ ($+5.3$) \\
+CN-2, sectors         & $-0.246$ ($-7.6$)  & $+0.151$ ($+3.1$)  & $-0.189$ ($-6.4$)  & $+0.139$ ($+6.2$) \\
+CF-1, 21-day blocks   & $-0.205$ ($-7.8$)  & $+0.217$ ($+10.4$) & $-0.195$ ($-12.9$) & $+0.109$ ($+6.7$) \\
+ID-1, P30, 5 minutes  & $-0.574$ ($-19.9$) & $+0.185$ ($+6.9$)  & $-0.540$ ($-26.9$) & $+0.178$ ($+11.1$) \\
+US-1, 50 US stocks    & $-0.191$ ($-9.6$)  & $+0.199$ ($+10.3$) & \multicolumn{2}{c}{$c(N,m)$ unknown} \\
+\bottomrule
+\end{tabular}
+\end{threeparttable}
+\end{table}
+
+\subsection{Magnitude of the distortion}
+
+Equation~\eqref{eq:sstar} gives the rescaling of the EWMA forecast that the AIRM distance
+prefers. In the seven settings of CF-1, with $N/m$ between $0.24$ and $0.57$, it lies between
+$0.56$ and $0.78$ and its correlation with $c(N,m)$ in logs is $0.97$ (the pre-specified
+criterion was $0.8$). It is 8--16\% below $c$, which is consistent with both fat-tailed returns and forecast error. The
+rescaling that QLIKE prefers lies between $1.14$ and $1.23$: the two losses disagree about the
+level of the same forecast by a factor of $1.5$ to $2.1$. In the A-share samples the AIRM-preferred
+rescaling is $0.51$--$0.66$ against a theoretical $0.73$.
+
+\subsection{Comparison with the best Euclidean forecasts}\label{sec:nowin}
+
+In none of the tests does an uncorrected geometric forecast beat the best Euclidean forecast
+under QLIKE. In test G the best method is arithmetic EWMA and the five geometric methods are
+worse with $t$ between $+5.3$ and $+8.1$. In CN-1 and CN-2 all thirty comparisons go against
+the geometric method, with $t$ between $+2.2$ and $+5.9$. In CF-1, with DCC-NL and HAR-DRD
+among the benchmarks, the best Euclidean method is HAR-DRD for 21-day blocks and DCC-NL for
+63-day blocks, and the geometric methods are worse with $t$ between $+3.1$ and $+6.5$; they
+rank sixteenth or lower among 32 methods in every setting. Arithmetic EWMA, DCC-NL and HAR-DRD
+are statistically indistinguishable in CF-1.
+
+Global minimum-variance portfolios, which others have found to discriminate little
+\citep{matsubara2026,han2022}, give a mixed picture. Their weights do not depend on the level of the
+forecast, so they compare shapes only. We compare the squared daily net returns of the five geometric
+methods with those of arithmetic EWMA, at an assumed one-way cost of 10 basis points (US) and 20
+basis points (A-shares), in the two files of test G, the two portfolio settings of CN-1 and of CN-2,
+and the seven settings of CF-1. In eight of these 65 comparisons $\lvert t\rvert\ge3$. Seven go
+against the geometric method, all in A-shares: LE-EWMA, Bures--Wasserstein smoothing and LE-HAR in the
+sector portfolios of both tests ($t$ between $+3.4$ and $+5.0$), and LE-EWMA in the volume groups of
+CN-1 ($t=+3.1$). One goes the other way: with 17 US industries the affine-invariant HAR has a net
+volatility of 10.49\% against 10.84\% ($t=-3.9$). This method has a lower volatility than EWMA in all
+nine US settings, with $t$ between $-1.3$ and $-3.9$, and $t=-2.2$ and $-3.4$ when the 21-day and the
+63-day settings of CF-1 are pooled. Against the stronger benchmarks the pooled statistics are $-3.2$ and
+$-3.5$ for nonlinear shrinkage over 250 days, $-2.3$ and $-3.7$ for HAR-DRD, and $-2.9$ and $-1.5$ for DCC-NL. In the
+four A-share settings its $t$ against EWMA lies between $-1.3$ and $+2.2$. Only test G had a criterion that
+involves these portfolios: with both files, a geometric method had to beat the best Euclidean one in QLIKE
+($t\le-3$) and in portfolio variance ($t\le-2$). In QLIKE all five were worse. In portfolio variance the
+affine-invariant HAR and affine-invariant smoothing were better with both files, but not significantly
+($t$ between $-1.3$ and $-1.6$). The other comparisons are exploratory.
+
+Constraining forecasts to be positive definite improves them, and Euclidean parameterisations suffice for
+this. The element-wise HAR gives
+indefinite forecasts in 16--21\% of months in test G and in 20--51\% of blocks in the A-share
+tests. Nearest-positive-definite repair makes these forecasts nearly singular: in test G
+the mean QLIKE is then above $10^7$, and the net volatility of the minimum-variance portfolio is 609\%
+with ten industries and 234\% with twelve. Every parameterisation that is positive definite by construction avoids the
+problem, including arithmetic smoothing.
+
+\subsection{Squared Frobenius loss}\label{sec:frob}
+
+QLIKE is not the only robust loss, and robust losses need not agree in a finite sample, as
+\citet{reschenhofer2020} stress for univariate volatility. Table~\ref{tab:frob} repeats the comparison of
+Table~\ref{tab:reversal} with the squared Frobenius distance. It uses the stored forecasts and
+the same pooling and lags. The geometric smoothers
+and arithmetic EWMA do not differ significantly in the eleven daily-return samples or in US-1
+($\lvert t\rvert<2$), although the test has little power, because the squared Frobenius
+distance is dominated by a few turbulent periods. In the three
+A-share intraday samples the geometric smoothers are worse, with $t$ between $+2.2$ and $+4.1$.
+These are the coarsest cells of each asset set; over all fourteen cells $t$ lies between $-1.2$
+and $+4.1$ and tends to fall as the proxy becomes more precise. No sample favours the geometric
+smoothers significantly. The estimates for affine-invariant smoothing are unfavourable in all
+fifteen samples, those for LE-EWMA have both signs. Geometric smoothers thus lose under QLIKE, while
+under the squared Frobenius distance they do not win significantly.
+
+The result differs for the unsquared distance. In the seven settings of CF-1, over all blocks, the unsquared Frobenius
+distance favours the geometric smoothers with $t$ between $-4.2$ and $-1.6$, while the squared
+distance gives $t$ between $-1.1$ and $+1.4$. The unsquared distance is a concave function of a
+robust loss and is not robust itself.
+
+\begin{table}[t]
+\centering
+\caption{Geometric smoother minus arithmetic EWMA under the squared Frobenius distance: mean
+difference in per cent of the EWMA loss and HAC $t$-statistic.}\label{tab:frob}
+\begin{threeparttable}
+\small
+\begin{tabular}{llrr}
+\toprule
+Test & Sample & LE-EWMA $-$ EWMA & AIRM smoothing $-$ EWMA \\
+\midrule
+G & US 10 industries & $-1.1\%$ ($-0.5$) & $+3.6\%$ ($+1.0$) \\
+     & US 12 industries & $-1.1\%$ ($-0.4$) & $+4.8\%$ ($+1.2$) \\
+CN-1 & sectors & $-6.5\%$ ($-0.9$) & $+10.4\%$ ($+0.8$) \\
+     & volume groups & $-1.5\%$ ($-0.2$) & $+18.3\%$ ($+1.1$) \\
+     & stock groups & $+8.1\%$ ($+1.2$) & $+16.5\%$ ($+1.9$) \\
+CN-2 & sectors & $+8.7\%$ ($+0.6$) & $+12.0\%$ ($+0.7$) \\
+     & volume groups & $+14.4\%$ ($+0.8$) & $+21.7\%$ ($+0.9$) \\
+     & stock groups & $+3.6\%$ ($+0.4$) & $+8.4\%$ ($+0.7$) \\
+CF-1 & 21-day blocks & $+7.6\%$ ($+0.9$) & $+13.1\%$ ($+1.2$) \\
+     & 63-day blocks & $-2.2\%$ ($-0.4$) & $+5.7\%$ ($+0.7$) \\
+     & US 10, 12 after 2006 & $+7.9\%$ ($+0.8$) & $+12.3\%$ ($+1.0$) \\
+ID-1 & P30, 5 minutes & $+8.0\%$ ($+2.2$) & $+46.9\%$ ($+3.0$) \\
+     & P10, 15 minutes & $+14.3\%$ ($+2.5$) & $+45.4\%$ ($+3.0$) \\
+     & K30, 5 minutes & $+11.4\%$ ($+3.0$) & $+30.0\%$ ($+4.1$) \\
+US-1 & 50 US stocks & $-7.0\%$ ($-0.9$) & $+13.5\%$ ($+0.7$) \\
+\bottomrule
+\end{tabular}
+\begin{tablenotes}\footnotesize
+\item Negative values favour the geometric method. Samples, pooling and lags as in
+Table~\ref{tab:reversal}.
+\end{tablenotes}
+\end{threeparttable}
+\end{table}
+
+\section{Evidence with intraday proxies}\label{sec:intraday}
+
+The proxies in Section~\ref{sec:daily} are noisy by design, and realized covariance matrices
+from intraday returns are more precise. Proposition~\ref{prop:c} predicts that what matters is
+$N/m$. The fifth test uses A-share one-minute data to check this. Each of the fourteen cells
+(an asset set and a sampling frequency) is treated as a separate forecasting exercise: daily
+proxies at that frequency are forecast one day ahead and scored against the proxy of the same
+frequency, as in applied work.
+
+\emph{Coarse sampling.} The pre-specified cells were the coarsest of each
+asset set, with $N/m=0.63$. The results are the ID-1 rows of Tables~\ref{tab:reversal} and~\ref{tab:mechanism}:
+$t$-statistics between $-11$ and $-27$ under the intrinsic distances and between $+8$ and
+$+19$ under QLIKE.
+
+\emph{Effect of the sampling frequency.} Figure~\ref{fig:precision} plots the
+loss differences of affine-invariant smoothing against EWMA across frequencies. Both the
+intrinsic advantage and the QLIKE penalty fall by an order of magnitude or more between the
+coarsest frequency and one minute. The pre-specified paired tests of this decline have
+$\lvert t\rvert$ between 11 and 23. At one minute, with $N=10$ and $c=0.977$, the reversal is
+still significant ($t=-6.1$ under AIRM and $+5.2$ under QLIKE). In all fourteen cells the
+intrinsic $t$-statistics of the two twin pairs and of the $c$-scaled forecast are below
+$-4.9$ and the QLIKE $t$-statistics above $+4.9$.
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}
+\begin{groupplot}[group style={group size=2 by 1,horizontal sep=1.8cm},width=0.47\textwidth,height=0.42\textwidth,
+  xmode=log,log basis x=2,xtick={16,24,48,80,120,240},xticklabels={16,24,48,80,120,240},
+  xlabel={returns per day, $m$},grid=major,grid style={gray!20},legend cell align=left,
+  legend style={draw=none,font=\small}]
+\nextgroupplot[title={squared AIRM distance$/N$},legend pos=south east,ymax=0.05]
+\addplot[cblue,mark=*,thick] table[x=m,y=d_airm,col sep=comma]{data/precision_P10.csv};
+\addlegendentry{{P10}}
+\addplot[cred,mark=square*,thick] table[x=m,y=d_airm,col sep=comma]{data/precision_P30.csv};
+\addlegendentry{{P30}}
+\addplot[cgreen,mark=triangle*,thick] table[x=m,y=d_airm,col sep=comma]{data/precision_K30.csv};
+\addlegendentry{{K30}}
+\nextgroupplot[title={QLIKE},ymin=-0.05]
+\addplot[cblue,mark=*,thick] table[x=m,y=d_qlike,col sep=comma]{data/precision_P10.csv};
+\addplot[cred,mark=square*,thick] table[x=m,y=d_qlike,col sep=comma]{data/precision_P30.csv};
+\addplot[cgreen,mark=triangle*,thick] table[x=m,y=d_qlike,col sep=comma]{data/precision_K30.csv};
+\end{groupplot}
+\end{tikzpicture}
+\caption{Affine-invariant smoothing minus arithmetic EWMA with intraday proxies of increasing
+precision. Left: the geometric method is better (negative) under its own distance. Right: it
+is worse (positive) under QLIKE.}\label{fig:precision}
+\end{figure}
+
+\emph{The distortion is larger than the Wishart formula predicts.} Figure~\ref{fig:dose}
+plots the measured distortion $\rho=s^*/s_Q$ against $c(N,m)$ for the seven daily-return
+settings of CF-1 and the fourteen intraday cells. In both data sets $\log\rho$ and $\log c$
+are closely related (correlation $0.99$ and $0.98$; the pre-specified criterion for the
+intraday portfolio cells was $0.8$, and $\rho$ for CF-1 was computed later from the
+stored results). The slope of $\log\rho$ on $\log c$ is $1.2$ for
+daily-return proxies and $2.0$ for intraday proxies. Part of the excess is forecast error, which
+lowers $\rho$ whatever the proxy. Another part is the proxy itself, which is noisier than a
+Wishart matrix with $m$ degrees of freedom. Volatility that changes within the day is one possible
+reason: Proposition~\ref{prop:mix} gives the direction of its effect when the changes are common
+to all assets and independent of the shocks. A thinning exercise that involves no forecasts confirms that the proxy is noisier than
+Wishart, though it does not separate heteroskedasticity, heavy
+tails, changing correlations and microstructure noise. Keeping every $q$-th return and multiplying by $q$ gives an unbiased proxy with
+$m/q$ observations. The average fall in $\log\det P/N$ is $1.5$ to $2.9$ times the fall
+implied by \eqref{eq:c}, which corresponds to an effective number of observations of 41--77\%
+of the nominal one. Thinning cannot change the average QLIKE of any forecast, because QLIKE is
+linear in the proxy and the thinned proxies average to the full one; the numbers confirm this.
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}
+\begin{axis}[width=0.62\textwidth,height=0.58\textwidth,xmode=log,ymode=log,
+  xlabel={closed-form $c(N,m)$},ylabel={measured $\rho=s^*/s_Q$},xmin=0.28,xmax=1.02,ymin=0.28,ymax=1.02,
+  xtick={0.3,0.4,0.5,0.6,0.7,0.8,0.9,1.0},xticklabels={0.3,0.4,0.5,0.6,0.7,0.8,0.9,1.0},
+  ytick={0.3,0.4,0.5,0.6,0.7,0.8,0.9,1.0},yticklabels={0.3,0.4,0.5,0.6,0.7,0.8,0.9,1.0},
+  grid=major,grid style={gray!20},legend pos=north west,legend cell align=left,legend style={draw=none,font=\small}]
+\addplot[black,dashed,domain=0.28:1.02,samples=2] {x};
+\addlegendentry{{$\rho=c$}}
+\addplot[only marks,mark=*,mark size=2.4pt,cblue] table[x=c,y=rho,col sep=comma]{data/dose_daily.csv};
+\addlegendentry{{daily returns, US (CF-1)}}
+\addplot[only marks,mark=square*,mark size=2.4pt,cred] table[x=c,y=rho,col sep=comma]{data/dose_intraday.csv};
+\addlegendentry{{intraday, portfolios (ID-1)}}
+\addplot[only marks,mark=triangle*,mark size=3pt,cgreen] table[x=c,y=rho,col sep=comma]{data/dose_stocks.csv};
+\addlegendentry{{intraday, stocks (ID-1)}}
+\end{axis}
+\end{tikzpicture}
+\caption{Measured distortion against the closed form. $\rho$ is the ratio of the rescaling of
+the EWMA forecast preferred by the AIRM distance to the rescaling preferred by QLIKE. Points on
+the dashed line would match the Wishart prediction for a forecast proportional to the truth.}
+\label{fig:dose}
+\end{figure}
+
+\emph{Same forecasts, two proxies.} We also scored the forecasts built from five-minute proxies against the
+five-minute and the one-minute proxy of the same day (Table~\ref{tab:flip}). For the thirty
+portfolios and the thirty stocks the squared LE distance says that LE-EWMA is better than EWMA
+against the five-minute proxy and worse against the one-minute proxy, each with
+$\lvert t\rvert>10$. Under QLIKE, LE-EWMA is worse against both proxies. This is the reversal of the dynamic
+simulation in Section~\ref{sec:sim}, with the one-minute proxy in the place of the truth. For the ten
+portfolios the intrinsic advantage disappears against the one-minute proxy but does not turn into a
+loss ($t=-9.2$ against the five-minute and $-0.3$ against the one-minute proxy). The
+proxies at the two frequencies also differ in level: the trace
+of the five-minute proxy is 20\% above that of the one-minute proxy for the portfolios, whose
+one-minute returns are positively autocorrelated, and 5\% below it for the stocks. Both proxies
+are realized covariance matrices. Section~\ref{sec:ges} considers the daily return as the proxy, where the
+sign of a QLIKE difference can change as well.
+
+\begin{table}[t]
+\centering
+\caption{The same forecasts scored against two proxies: LE-EWMA minus EWMA.}
+\label{tab:flip}
+\begin{threeparttable}
+\small
+\begin{tabular}{llrr}
+\toprule
+Assets & Loss & against 5-minute proxy & against 1-minute proxy \\
+\midrule
+P30 & LE$^2/N$ & $-0.78$ ($-19.9$) & $+0.69$ ($+22.3$) \\
+    & QLIKE    & $+0.75$ ($+18.7$) & $+1.02$ ($+28.9$) \\
+K30 & LE$^2/N$ & $-0.87$ ($-10.6$) & $+0.94$ ($+13.1$) \\
+    & QLIKE    & $+1.13$ ($+10.8$) & $+1.72$ ($+13.6$) \\
+\bottomrule
+\end{tabular}
+\begin{tablenotes}\footnotesize
+\item Forecasts are built from five-minute proxies. HAC $t$-statistics in parentheses.
+\end{tablenotes}
+\end{threeparttable}
+\end{table}
+
+\emph{Comparison with the best Euclidean forecasts.} In each of the fourteen cells every uncorrected
+geometric method is worse than the best method of the Euclidean group, with $t\ge+4.8$. The level-corrected
+LE-HAR is the best of that group in the four most precise portfolio cells. Without it in the group the conclusion is the same: the
+smallest $t$-statistic is then $+4.2$.
+
+\emph{A second intraday data set.} We repeated the test on a second market with realized covariance matrices built by others (US-1). With the realized
+covariance matrices of fifty US stocks the reversal appears again
+(Table~\ref{tab:reversal}): the two geometric smoothers win under their own distance with
+$t=-12.8$ and $-13.4$ and lose under QLIKE with $t=+11.6$ and $+11.5$. Correcting the level of
+LE-HAR has the same two-sided effect as before (Table~\ref{tab:mechanism}). The five uncorrected
+geometric methods are worse than the best method of the Euclidean group with $t$ between $+7.3$
+and $+11.2$; as in the most precise cells of ID-1, that method is the level-corrected
+LE-HAR, and without it in the group the smallest $t$-statistic is $+5.5$.
+
+\section{Published neural-network forecasts}\label{sec:bpz}
+
+The tests so far use forecasts that we built. The forecasts published with \citet{bucci2024} allow a
+test on forecasts built by others. Four pairs of networks have the same inputs and
+architecture and differ in the training loss: squared error in one, the Log-Euclidean distance in
+the other. The first loss targets $\E[P]$, the second a matrix with a smaller determinant
+(Proposition~\ref{prop:det}). We therefore predicted (test BPZ-1) that the
+Log-Euclidean networks would win under LE$^2$ and lose under QLIKE, that their level, measured by $\log\tr H$, would be
+lower, and that more than half of the QLIKE gap would be level.
+
+\begin{table}[t]
+\centering
+\caption{Published network forecasts (BPZ-1): Log-Euclidean minus squared-error training loss.}\label{tab:bpz}
+\begin{threeparttable}
+\footnotesize\setlength{\tabcolsep}{4pt}
+\begin{tabular}{lrrrr}
+\toprule
+ & LE$^2/N$ & QLIKE & $\log\tr H$ & $\log\det H/N$ \\
+\midrule
+Four pairs, average & $-0.632$ ($-50.8$) & $-0.380$ ($-32.7$) & $-0.035$ ($-9.2$) & $-0.190$ ($-71.9$) \\
+\quad 1 lag   & $-0.513$ ($-43.8$) & $-0.770$ ($-33.2$) & $0.000$\tnote{a} & $0.000$\tnote{a} \\
+\quad 3 lags  & $-0.558$ ($-52.7$) & $-0.340$ ($-30.8$) & $+0.064$ ($+12.4$) & $-0.112$ ($-52.2$) \\
+\quad 5 lags  & $-0.687$ ($-50.8$) & $-0.261$ ($-28.0$) & $-0.016$ ($-2.6$) & $-0.249$ ($-74.3$) \\
+\quad 10 lags & $-0.770$ ($-40.3$) & $-0.150$ ($-19.1$) & $-0.190$ ($-34.2$) & $-0.401$ ($-69.0$) \\
+HAR structure, two pairs & $-0.621$ ($-31.1$) & $-0.223$ ($-7.5$) & $-0.025$ ($-2.2$) & $-0.263$ ($-22.8$) \\
+\bottomrule
+\end{tabular}
+\begin{tablenotes}\footnotesize
+\item 1,023 days, $N=50$. HAC $t$-statistics in parentheses. Negative values under a loss favour the Log-Euclidean
+networks. The prediction was a negative value for LE$^2$ and $\log\tr H$ and a positive one for QLIKE.
+\item[a] The forecasts of the one-lag networks have the same eigenvalues as the previous day's matrix, so the level
+cannot differ within the pair; the differences are of the order of $10^{-8}$.
+\end{tablenotes}
+\end{threeparttable}
+\end{table}
+
+The prediction for LE$^2$ held and the prediction for QLIKE failed (Table~\ref{tab:bpz}): the Log-Euclidean
+networks have the lower loss under both in all four pairs. The two pairs with a HAR structure
+agree, and so do both halves of the sample. The prediction for the level held on average only. The
+pooled difference in $\log\tr H$ is $-0.035$ ($t=-9.2$), but it is significant in the predicted direction in only two
+pairs, those with five and ten lags, and significant in the opposite direction in the pair with three lags ($+0.064$,
+$t=+12.4$). The determinant, a supplementary statistic and the one that Proposition~\ref{prop:det} is about, is
+smaller in the three pairs in which the level can differ. Correcting the level of both networks of the four main pairs by a trailing mean of
+$\tr(H_s^{-1}P_s)/N$ over 250 days reduces the difference from $-0.401$ to $-0.243$
+($t=-37.9$) on the same days and does not remove it. Rescaling the Log-Euclidean network each day to the determinant of
+its twin gives $-0.446$ ($t=-35.0$). The networks of a pair thus differ in more than their
+level, and in favour of the Log-Euclidean loss. The test on the share of the gap due to level does not
+apply, because there is no gap of the predicted sign. The same pattern appears against the networks trained with the unsquared Frobenius
+distance: the pooled differences are $-0.446$ under LE$^2$ and $-0.312$ under QLIKE.
+
+The comparison may not isolate the training loss. The two losses have different numerical scales, but the
+authors' code sets the same learning rate for both, so one of the networks may have been trained less well. The criterion we had fixed for this, the
+squared Frobenius difference over the full sample, does not indicate that the squared-error networks were trained less well
+($t=-1.7$, threshold $-2$). The same difference has $t=-3.5$ in the first half and $t=-2.9$
+without the one per cent of days with the largest variance. We therefore treat the prediction as
+rejected.
+
+Two results are in line with the earlier tests. In the pre-specified comparison no uncorrected network significantly beats the best of
+the authors' own Euclidean benchmarks that we could use, a Cholesky model, under QLIKE. The closest, the Log-Euclidean network
+with ten lags, does not differ significantly from it ($-0.005$, $t=-0.7$). These benchmarks contain no HAR model, so the
+result does not extend to stronger Euclidean methods, and one benchmark file could not be used
+because none of its matrices is positive definite. On the 901 days shared with US-1 all sixteen
+networks have a higher QLIKE than arithmetic EWMA ($1.14$ for the best network against $0.96$). This comparison favours
+EWMA, whose smoothing parameter is chosen by past QLIKE, while the networks were trained with other losses.
+
+Under the squared Frobenius loss no network differs from EWMA at our
+threshold, and the Log-Euclidean networks with five and ten lags have the lower loss ($t=-2.1$ and $-2.2$). Under LE$^2$
+fourteen of the sixteen networks are significantly worse than EWMA as well. One network shows the reversal against EWMA, the HAR network
+with a Log-Euclidean loss and a Log-Euclidean mean: it is better under LE$^2$ ($-0.214$, $t=-9.7$) and worse under QLIKE
+($+0.178$, $t=+9.4$), and the QLIKE difference vanishes when the level of both is corrected ($+0.002$, $t=+0.3$, on the 651 days for which the
+correction is available). The same
+holds for the Cholesky benchmark ($-0.190$, $+0.188$ and, after correction on the same 651 days, $+0.011$ with $t=+1.4$). 
+
+\section{A published geodesic smoother, run on public data}\label{sec:ges}
+
+The tests of Sections~\ref{sec:daily} and~\ref{sec:intraday} use smoothers that we wrote. To see
+whether the reversal appears in an implementation by others we took the geodesic exponential
+smoothing (GES) of \citet{matsubara2026}, whose code is public. Their data, five-minute prices of
+five US stocks from a commercial vendor, are not public, and neither are their forecasts. We
+therefore ran their rolling-forecast function unchanged and with their settings (a window of
+1000 days, re-estimation every 30 days, smoothing parameters chosen on a grid of 99 values by
+the AIRM distance, five assets) on two public sets of daily realized covariance matrices from
+five-minute returns: ten Dow Jones stocks from 2001 to 2009 \citep{noureldin2012} and six stocks
+from 2000 to 2008 \citep{chiriac2011}. Three settings of five assets were fixed by the order of
+the assets in the files: the first five and the last five stocks of the first data set (A, the
+primary setting, and B) and the first five of the second (C). They overlap in time and B and C
+share stocks, so they are not three independent samples, and three of the stocks are among the
+five of the original study. The exercise thus applies the authors' method to other data. GES is the same recursion as our
+affine-invariant smoother with a different tuning rule. A pre-analysis note fixed five hypotheses about GES and the arithmetic
+EWMA of the same code, which also tunes its parameter by the AIRM distance. With a nominal
+$N/m=0.064$ and $c(N,m)=0.961$ the proxy is more precise, relative to the number of assets, than in
+every other setting for which $m$ is known except the one-minute cell of the ten A-share
+portfolios ($N/m=0.042$); for US-1 the sampling frequency is unknown. 
+
+\begin{table}[t]
+\centering
+\caption{GES minus arithmetic EWMA, both computed by the code of \citet{matsubara2026} on public
+realized covariance matrices: mean difference and HAC $t$-statistic.}\label{tab:ges}
+\begin{threeparttable}
+\small
+\begin{tabular}{lrrr}
+\toprule
+ & A (primary) & B & C \\
+\midrule
+AIRM$^2/N$ & $-0.021$ ($-4.76$) & $-0.024$ ($-5.32$) & $-0.017$ ($-5.47$) \\
+QLIKE & $+0.018$ ($+5.03$) & $+0.018$ ($+4.37$) & $+0.009$ ($+4.26$) \\
+$\log\det H/N$ & $-0.127$ ($-31.47$) & $-0.133$ ($-31.21$) & $-0.101$ ($-31.48$) \\
+QLIKE after level correction & $-0.0003$ ($-0.28$) & $-0.0007$ ($-0.47$) & $-0.0021$ ($-2.60$) \\
+Frobenius, unsquared & $-0.49$ ($-2.35$) & $-0.37$ ($-2.78$) & $-0.08$ ($-2.42$) \\
+Frobenius, squared & $+12.3$ ($+0.57$) & $+9.0$ ($+0.63$) & $+1.2$ ($+1.00$) \\
+QLIKE against the daily return\tnote{a} & $-0.010$ ($-2.72$) & $-0.010$ ($-2.49$) & $-0.008$ ($-2.95$) \\
+\bottomrule
+\end{tabular}
+\begin{tablenotes}\footnotesize
+\item Negative values favour GES. A: BAC, JPM, IBM, MSFT, XOM; B: AA, AXP, DD, GE, KO; C: AXP, C, GE,
+HD, IBM. 1242 target days in A and B, 1156 in C; HAC with 10 lags. The level correction multiplies
+each forecast by the mean of $\tr(H^{-1}P)/N$ over the previous 100 target days; that row uses the
+1142 and 1056 days for which the correction exists.
+\item[a] The Gaussian likelihood of the authors' script, expressed as QLIKE with the outer product of
+the daily open-to-close return as the proxy.
+\end{tablenotes}
+\end{threeparttable}
+\end{table}
+
+\emph{The pre-specified reversal holds.} In all three settings GES has the lower AIRM loss and the
+higher QLIKE than arithmetic EWMA (Table~\ref{tab:ges}). Its level is lower by $0.10$ to $0.13$ in
+$\log\det H/N$, about three times what $c(N,m)$ implies. When the level of both smoothers is corrected on past data the QLIKE
+gap disappears: the correction removes 102\%, 104\% and 122\% of it. No geometric method of the
+authors' code beats the best Euclidean one under QLIKE, which is their EWMA in all three settings.
+The fifth hypothesis, that GES wins under the unsquared Frobenius distance of the original paper
+but not under the squared one, has the predicted signs and misses the threshold in the primary
+setting ($t=-2.35$).
+
+\emph{Scoring against daily returns.} The original paper also scores forecasts by
+a Gaussian likelihood of the daily open-to-close return. This is QLIKE with the outer product of
+that return as the proxy. Under it GES is better than EWMA in all three settings, with
+$t$-statistics between $-2.49$ and $-2.95$ (last row of the table; an
+exploratory comparison).
+The sign survives without the one per cent of days with the largest squared returns ($t$ between
+$-3.22$ and $-3.44$) and is the same in both halves of every sample, though weak in the second half
+of A and B ($t=-1.0$ in both). The two losses belong to one family,
+so the disagreement is between the proxies. For one and the same forecast the QLIKE-optimal
+constant rescaling against the daily return is $0.80$ to $0.83$ times the one against the realized
+covariance matrix: $0.86$--$0.88$ against $1.06$--$1.07$ for EWMA, and $0.98$--$1.00$ against
+$1.17$--$1.21$ for GES. At these rescalings the two smoothers tie under the likelihood, with
+differences no larger than $0.0011$. Under either loss, then, the difference between GES and EWMA is a
+matter of one scalar, and which smoother has the better scalar depends on the proxy. The gap
+between the proxies is not simply a higher level of the realized covariance matrix. Rescaling the
+realized covariance matrices so that the average variance of each asset matches its mean squared
+daily return, and leaving their correlations as they are, gives a ratio of the rescalings of the
+EWMA forecast of $0.89$, $0.89$ and $0.95$; the remaining factor, $0.90$, $0.93$ and $0.87$, comes mainly
+from the correlations. The average correlation in the mean realized covariance matrix is
+$0.40$--$0.46$, against $0.51$--$0.54$ in the second moment of the daily returns, and shifting the
+realized correlations by this difference accounts for at least four fifths of that factor on the log
+scale. Noise in five-minute prices
+and non-synchronous trading are known sources of both differences, and the
+way each data set measures the daily return may contribute as well.
+
+QLIKE is robust only for a proxy that is unbiased for the target. If the target is the covariance matrix of daily returns and the realized covariance matrix
+is a biased proxy for it, a higher QLIKE against the realized covariance matrix does not make a
+forecast worse for that target. The low level of the geometric smoother is a property of its
+construction, as before; in these data it lies close to the QLIKE-optimal level
+against daily returns.
+
+\emph{The same check on the A-share intraday data.} We also scored the forecasts of ID-1 against
+the outer product of the day's open-to-close return. Affine-invariant
+smoothing remains significantly worse than EWMA in 13 of the 14 cells, with $t$ between $+3.7$ and
+$+12.0$. The exception is the one-minute cell of the thirty stocks ($t=+1.0$); Log-Euclidean smoothing
+is significantly worse in twelve cells. In the exceptional cell the ratio of
+the two rescalings is $0.81$, as in the data of this section; in the other cells it lies between
+$0.86$ and $1.35$. The four tests with daily-return proxies are not affected, because their proxy
+is built from the returns themselves, and the data of US-1 contain no returns.
+
+The same two-sided effect appears for HAR-DRD, the best method of the original paper. The authors'
+implementation exponentiates forecasts of log variances without a back-transform. Adding a
+lognormal correction lowers its QLIKE in all three settings ($t$ between $-4.75$ and $-4.80$) and
+raises its AIRM loss ($t$ between $+5.7$ and $+7.2$): correcting a level helps under the robust
+loss against the realized covariance matrix and hurts under the intrinsic one, as for LE-HAR in Section~\ref{sec:daily}.
+
+\section{Level and shape}\label{sec:decomp}
+
+\subsection{Contribution of the level}
+
+If the QLIKE gap of the geometric smoothers is a level effect, dividing them by $c(N,m)$ should
+close most of it. We tested whether it closes more than half
+(Table~\ref{tab:share}). With daily-return proxies in CF-1 the division removes 70--76\% of
+the gap to arithmetic EWMA, with $t$-statistics of the pre-specified statistic between $-4.3$
+and $-13.7$. With intraday proxies at $N/m=0.63$ it removes 64--74\%. In both cases the
+remaining gap is still significantly positive.
+
+\begin{table}[t]
+\centering
+\caption{QLIKE gap to arithmetic EWMA before and after dividing by $c(N,m)$.}\label{tab:share}
+\begin{threeparttable}
+\small
+\begin{tabular}{llrrr}
+\toprule
+Sample & Method & Gap & After division & Removed \\
+\midrule
+CF-1, 21-day blocks & AIRM smoothing & $+0.243$ & $+0.059$ & 76\% \\
+                    & LE-EWMA        & $+0.264$ & $+0.073$ & 72\% \\
+CF-1, 63-day blocks & AIRM smoothing & $+0.172$ & $+0.042$ & 76\% \\
+                    & LE-EWMA        & $+0.194$ & $+0.058$ & 70\% \\
+ID-1, P30, 5 minutes  & AIRM smoothing & $+0.686$ & $+0.176$ & 74\% \\
+                      & LE-EWMA        & $+0.752$ & $+0.218$ & 71\% \\
+ID-1, P10, 15 minutes & AIRM smoothing & $+1.101$ & $+0.332$ & 70\% \\
+                      & LE-EWMA        & $+1.324$ & $+0.473$ & 64\% \\
+ID-1, K30, 5 minutes  & AIRM smoothing & $+1.049$ & $+0.349$ & 67\% \\
+                      & LE-EWMA        & $+1.134$ & $+0.406$ & 64\% \\
+\bottomrule
+\end{tabular}
+\end{threeparttable}
+\end{table}
+
+With precise intraday proxies the nominal constant under-corrects, as the slope in
+Figure~\ref{fig:dose} implies. In the one-minute cells it removes 33\% (P10), 53\% (P30) and
+35\% (K30) of the gap of affine-invariant smoothing. Recomputing $c$ with the effective number
+of observations from the thinning exercise raises these shares to 74\%, 66\% and 45\%. The QLIKE-optimal rescaling of
+affine-invariant smoothing shows how large the level error is: $1.25$ at one minute with ten
+portfolios, $1.75$ at five minutes, and $2.7$ at five minutes with thirty portfolios, against
+$1.09$--$1.13$ for arithmetic EWMA in the same cells.
+
+The correction of \citet{bauer2011} for the matrix-logarithm HAR, which rescales each variance
+by a ratio of medians, removes about 30\% of the gap of LE-HAR with daily-return proxies and
+39--71\% with intraday proxies. Division by $c$ removes 82--86\% and 31--71\%.
+
+In US-1 the constant is not available, and we corrected the level of both twins by the mean of
+$\tr(H_s^{-1}P_s)/N$ over the last 100 days, which uses past data only. This pre-specified test
+passed as well ($t=-10.2$ and $-10.6$ against half of the gap): the gap of LE-EWMA falls from
+$+0.182$ to $-0.004$ ($t=-1.2$) and that of affine-invariant smoothing from $+0.168$ to $-0.011$
+($t=-3.3$). A level estimated from past data removes the whole gap here, where the nominal
+constant left 24--36\% of it in the samples of Table~\ref{tab:share}.
+
+\subsection{A level-calibrated smoother}
+
+Equation~\eqref{eq:split} suggests keeping the shape of a smoother and replacing its level.
+Given a shape path $V_t$, the QLIKE-optimal scalar is $\tr(V_t^{-1}\Sigma_{t+1})/N$, which is
+linear in $\Sigma$. We estimate it by exponential smoothing of
+$q_k=\tr(V_{k-1}^{-1}P_k)/N$, the realized variance of period $k$ in the metric of the
+previous shape, and forecast with level times shape. The level rule is the same idea as the
+volatility regime adjustment of commercial risk models \citep{menchero2011}. The shape can be
+smoothed arithmetically (calE), along affine-invariant geodesics (calAI), or arithmetically
+after each proxy is divided by $\det(P)^{1/N}$ (calDet). Table~\ref{tab:cal} lists every
+pre-specified test of these variants.
+
+\begin{table}[t]
+\centering
+\caption{Pre-specified tests of the calibrated smoothers (QLIKE differences).}\label{tab:cal}
+\begin{threeparttable}
+\small
+\begin{tabular}{llrrl}
+\toprule
+Test & Comparison & Primary & Confirmation & Outcome \\
+\midrule
+CF-1 & calAI $-$ EWMA  & $-0.002$ ($-0.3$) & $-0.022$ ($-1.5$) & not confirmed \\
+     & calE $-$ EWMA   & $-0.006$ ($-0.7$) & $-0.018$ ($-1.1$) & not confirmed \\
+     & calAI $-$ calE  & $+0.004$ ($+0.8$) & $-0.003$ ($-1.2$) & AIRM shape not better\tnote{a} \\
+CN-3 & calDet $-$ EWMA & $-0.026$ ($-4.1$) & $-0.041$ ($-3.4$) & confirmed\tnote{b} \\
+     & calDet $-$ calE & $-0.007$ ($-1.7$) & $-0.010$ ($-2.4$) & not supported \\
+     & calDet $-$ calAI& $-0.008$ ($-1.8$) & $-0.015$ ($-3.4$) & not supported \\
+ID-1 & calDet $-$ EWMA & $-0.013$ ($-3.9$) & $-0.013$ ($-3.1$) & confirmed \\
+     & calDet $-$ calE & $-0.004$ ($-2.7$) & $-0.000$ ($-0.3$) & not confirmed \\
+     & calDet $-$ calAI& $+0.009$ ($+3.2$) & $+0.007$ ($+3.1$) & not confirmed; opposite sign \\
+US-1 & calDet $-$ EWMA & $-0.033$ ($-4.3$) & --- & confirmed \\
+     & calAI $-$ calE  & $-0.006$ ($-6.9$) & --- & AIRM shape better \\
+\bottomrule
+\end{tabular}
+\begin{tablenotes}\footnotesize
+\item HAC $t$-statistics in parentheses. CN-3 is a separate pre-specified test, on A-share daily
+data from 2002 to 2026 (281 blocks), of a variant that had not been computed on those data.
+\item[a] The pre-specified equivalence margin of $\pm0.010$ was not met: the 90\% interval is
+$[-0.005,+0.013]$. \item[b] The result for calE on these data was known beforehand, so this
+test is less independent than the other two of CN-3.
+\end{tablenotes}
+\end{threeparttable}
+\end{table}
+
+The two original variants did not beat arithmetic EWMA in the US hold-out sample. Their
+advantage in the period 1963--2006, which contains the sample on which they were developed ($t=-3.3$ and
+$-2.3$ for calAI and calE in the 21-day settings), is absent before 1963 and insignificant after 2006. The unit-determinant variant was the best
+of six shapes in all seven US settings and had the lowest QLIKE of all 32 methods in six. On data
+where it had not been computed it then beat arithmetic EWMA in three pre-specified tests, two on
+A-shares and one on US stocks. That it is better than the other shapes was not confirmed in the
+two tests that asked; in US-1 it is worse than calAI ($t=+4.5$). The gain over EWMA comes mostly from
+the level rule rather than from the normalisation: in US-1 all six calibrated smoothers beat EWMA
+with $t$ between $-3.4$ and $-4.5$, and calDet and calE do not differ
+significantly ($t=-1.0$).
+
+\subsection{Affine-invariant and Euclidean shapes}
+
+Once the level is corrected, the question is whether a geometric shape is better than the
+Euclidean one. We tested this twice for the affine-invariant shape.
+
+With daily-return proxies in the US hold-out sample, the difference between calAI and calE is not significant
+(Table~\ref{tab:cal}), and at their QLIKE-optimal constant rescalings affine-invariant
+smoothing is worse than arithmetic EWMA by $0.014$ to $0.034$ in all seven settings.
+
+With the realized covariance matrices of fifty US stocks calAI is better than calE by $0.0055$
+($t=-6.9$). The result holds in both halves of the sample ($t=-4.4$ and
+$-5.3$) and without the one per cent of days with the largest variance ($t=-6.7$). The selected
+smoothing parameters are often at the edge of the grid; with the same fixed pair of parameters
+for both methods the sign is the same for 24 of the 25 pairs, with $t\le-3$ for 22. calAI has
+the lowest QLIKE of the 21 methods we ran on these data, which do not include methods that need the
+underlying returns. The two tests are compatible: the 95\% interval of the first, $[-0.006,+0.015]$ for 21-day blocks,
+includes the estimate of the second.
+
+Among the smoothers the gain does not carry over to the other two geometries. In US-1 the Log-Euclidean shape at the same level rule does not
+differ significantly from the Euclidean shape ($-0.001$, $t=-1.6$), and the Bures--Wasserstein
+shape is worse ($+0.004$, $t=+5.8$). In the hold-out blocks of CF-1 the Log-Euclidean shape is
+worse with $t$ between $+2.1$ and $+3.7$ in four of seven settings and never significantly better.
+In ID-1 it is better in the more precise portfolio cells, with $t\le-3$ in four of the ten, and
+worse, with $t$ up to $+6.8$, in the coarsest ones.
+
+For regressions the evidence is more favourable to geometry, but not uniform. In US-1 the
+level-corrected matrix-logarithm HAR has a lower QLIKE than the scalar HAR on the covariance matrix
+with shrinkage repair ($-0.034$, $t=-4.7$), and in all seven settings of CF-1 the affine-invariant
+HAR is better than the same benchmark by $0.057$ to $0.090$ when both are rescaled by their ex post
+QLIKE-optimal constants; its minimum-variance portfolios also have the lower volatility there
+(Section~\ref{sec:nowin}). In ID-1 the level-corrected matrix-logarithm HAR beats this benchmark in
+the one- and two-minute portfolio cells, with $t$ between $-3.3$ and $-7.2$, and loses to it in five
+of the coarser cells, with $t$ between $+3.2$ and $+8.4$. The scalar HAR is not a strong benchmark,
+however: the level-corrected matrix-logarithm HAR and the log-variance HAR-DRD do not differ
+significantly in US-1 ($t=-0.2$).
+
+The A-share intraday data, for which this comparison was not pre-specified, agree with US-1 for
+portfolios. In the ten portfolio cells calAI has the lowest QLIKE in nine and is second in the
+tenth, and the difference calAI $-$ calE has $t$-statistics between $-2.9$ and $-6.4$, below $-3$
+in eight. In every cell the $t$-statistic is larger in absolute value in the first half of that
+sample than in the second; the estimate itself is larger in the first half in six cells and in
+the second half in four. With thirty
+individual stocks no difference reaches $\lvert t\rvert=3$, but with 253 days the test has
+little power: in the most precise cell the estimate is $-0.0045$ ($t=-2.3$), close to that of
+US-1.
+
+In US-1 the difference in shape is
+worth $0.006$, about one thirtieth of the gap of $0.17$ that the level error of the uncorrected smoother opens.
+
+For the smoothers the advantage appears only with intraday proxies, but the
+evidence that precision is the reason is mixed. For the thirty stocks of ID-1 the estimate goes
+from $0.000$ at five minutes to $-0.0045$ at one minute. For the portfolios it goes the other way,
+from $-0.015$ at fifteen minutes to $-0.005$ at one minute for P10 and from $-0.011$ at three
+minutes to $-0.004$ at one minute for P30. And the measured distortion $\rho$ of arithmetic EWMA
+in US-1, $0.56$, lies inside the range $0.49$--$0.65$ of the daily-return settings where we found
+no advantage. Asset universe, horizon and sampling differ as well, and our design does not separate
+them. Section~\ref{sec:shapemech} looks at candidate explanations.
+
+\subsection{Sources of shape differences}\label{sec:shapemech}
+
+The comparisons above leave three patterns to explain. The Log-Euclidean and Bures--Wasserstein
+shapes get worse as the proxy gets noisier, whereas the affine-invariant shape does not. The
+affine-invariant shape beats the arithmetic shape of calDet with intraday proxies and loses to it
+with daily-return proxies; in the four stock cells of ID-1 the two do not differ. This
+subsection examines possible explanations with a proposition, a simulation and a decomposition of the results
+reported above.
+
+\begin{proposition}[Noise and shape]\label{prop:shape}
+Let $P=\Sigma^{1/2}Z\Sigma^{1/2}$ with $Z$ as in Proposition~\ref{prop:c}, and let
+$U(A)=A/\det(A)^{1/N}$ be the shape of $A$.
+\begin{enumerate}
+\item[(a)] The point at $\alpha\in[0,1]$ on the affine-invariant geodesic from $\Sigma$ to $P$ has
+expectation $\kappa_\alpha\Sigma$, with $\kappa_\alpha=\E[\tr Z^\alpha]/N\le1$.
+\item[(b)] $\E[U(P)]$, when it exists, is proportional to $\Sigma$, and $U(\tau P)=U(P)$ for
+every $\tau>0$.
+\item[(c)] If $mP$ is Wishart with scale $\Sigma=\mathrm{diag}(s_1,\dots,s_N)$, then $\E[\log P]$
+is diagonal and, to first order in $1/m$,
+\[
+\E[\log P]_{ii}-\log s_i\approx-\frac1m\Bigl[1+\sum_{k\ne i}\varphi\Bigl(\frac{s_k}{s_i}\Bigr)\Bigr],
+\qquad \varphi(r)=\frac{r\,(r-1-\log r)}{(r-1)^2},
+\]
+where $\varphi$ increases from $0$ to $1$ and $\varphi(1)=1/2$.
+\end{enumerate}
+\end{proposition}
+
+By (a) and (b), a step of an affine-invariant smoother from the truth, and an arithmetic average
+of unit-determinant proxies, stay in expectation on the ray through $\Sigma$, so that
+only the level is biased. Part (b) also says that the unit-determinant smoother gives every day
+the same weight, whereas arithmetic smoothing of the raw proxies weights each day by the level of
+its variance. By (c) the Log-Euclidean mean is biased in shape as well. Directions with small
+eigenvalues are pushed down more: to first order by about $N/m$ for the smallest against $1/m$ for
+the largest when the eigenvalues are far apart. The Log-Euclidean mean therefore exaggerates the
+spread of the eigenvalues, and more so as $N/m$ grows. Part (c) is a first-order
+expansion. In a Monte Carlo check with five eigenvalues between $0.05$ and $8$ and $m=100$ it gives
+the bias of every direction to within $0.002$, where the biases themselves lie between $0.016$ and
+$0.047$ in absolute value; with $m=20$ it understates them by 5--12\% and still ranks the five
+directions correctly. At $N/m=0.625$, the noisiest design of the simulation below, it understates
+the bias by 13--32\% in an example with ten eigenvalues spaced evenly on the log scale between $0.05$
+and $8$, although it still ranks the directions
+correctly. For $\Sigma=I$ it reduces to $-(N+1)/(2m)$, the leading term of $\log c(N,m)$.
+
+The ingredients of the proposition are classical. Parts (a) and (b) rest on the invariance argument
+already used for Proposition~\ref{prop:c}: the expectation of an orthogonally equivariant function
+of $Z$ commutes with every orthogonal matrix and is therefore a multiple of the identity. Part (a)
+is the finite-step counterpart of the intrinsic bias of \citet{smith2005}, since the derivative of
+$\kappa_\alpha$ at $\alpha=0$ equals $\log c$. Part (b) uses the determinant normalisation, which
+\citet{paindaveine2008} shows to be canonical; \citet{chevallier2024} proves the corresponding
+statement for the affine-invariant Fr\'echet mean of determinant-normalised Wishart matrices.
+
+Part (c) follows from classical large-sample expansions. When the eigenvalues of $\Sigma$ are
+distinct, it is the sum of the first-order bias of the sample eigenvalues (\citealp{lawley1956};
+see \citealp{nadler2008}), the second-order term of the logarithm, and the first-order rotation of
+the sample eigenvectors. When $N/m$ is held fixed, the results of \citet{pereira2024} and
+\citet{mestre2024} give a closed form for the large-dimensional equivalent, in the sense of
+normalised traces, of the logarithm of a sample covariance matrix; our expansion of it for small
+$N/m$ gives the sum in (c), up to a term $-1/(2m)$ that is specific to real-valued data. We have
+not found the fixed-$N$ formula written out, nor its use in the evaluation of covariance
+forecasts. In diffusion tensor imaging, \citet{pasternak2010} report simulations in which the
+Log-Euclidean mean of noisy tensors overestimates most values of fractional anisotropy, a measure
+of the spread of the eigenvalues; the noise model differs from ours, but the direction agrees
+with (c).
+
+\emph{Simulation.} We simulated daily covariance matrices whose common variance level has a
+persistent and a transitory component and whose shape moves slowly, drew proxies from $m$
+Gaussian or multivariate $t$ returns, and compared shape smoothers at the QLIKE-optimal level of
+each day, so that only the shape matters (Appendix~\ref{app:sim}). The loss is the shape part of
+the QLIKE excess over the truth, $\log(a/g)$, where $a$ and $g$ are the arithmetic and the
+geometric mean of the eigenvalues of $H^{-1}\Sigma$. The counts below refer to the 48 cells fixed
+in advance. First, the Log-Euclidean and Bures--Wasserstein shapes are worse than the arithmetic
+shape in all 9 cells with $N/m=0.625$, and the difference fades as the proxy becomes precise. The
+affine-invariant population mean has no shape bias (Proposition~\ref{prop:c}), but the
+affine-invariant smoother is not immune to noise, which our conjecture had ruled out: with
+Gaussian returns its shape loss exceeds that of the arithmetic shape in 7 of the 8 noisy cells, by
+17--35\% of the excess of the Log-Euclidean shape. This is a loss of efficiency, not a bias, and
+it depends on the grid of smoothing parameters: with the wider grid of Appendix~\ref{app:sim} the
+excess is left in 5 of the 8 cells and is small in most of them.
+Second, the unit-determinant arithmetic shape is better than the arithmetic shape in all 48
+cells, and more so when the level is more volatile from day to day: at $N/m=0.625$ its advantage
+rises from $0.0003$ without a transitory component to $0.0038$ with a large one. Third, the
+ranking of the affine-invariant shape against the unit-determinant arithmetic shape depends on
+the tails. With Gaussian returns the affine-invariant shape is not better in any of 42 cells and
+is worse when the proxy is noisy. With $t$ returns with five degrees of freedom it is
+better in all six cells. The Log-Euclidean and Bures--Wasserstein shapes remain worse than the arithmetic
+shape in the noisy cell with $t$ returns.
+
+The simulation also bears on the level rule.
+When the shape state is not normalised, the rule tracks the level less well. In the six baseline
+cells this accounts for 67--83\% of the simulated advantage of calDet over calE, and for
+38--97\% over all cells with a transitory component. The confirmed advantage of calDet over
+arithmetic EWMA therefore need not be evidence about shapes.
+
+\emph{Data.} For the uncorrected smoothers, write the mean QLIKE as the cost of the average
+level, $\bar q-1-\log\bar q$ with $\bar q$ the mean of $\tr(H^{-1}P)/N$, plus a remainder; the first
+term vanishes at the QLIKE-optimal constant rescaling. The cost of the average level accounts for
+77--95\% of the QLIKE gap between affine-invariant smoothing and EWMA in the seven daily-return
+settings of CF-1, for 101--142\% in the ten portfolio cells of ID-1, for 99--103\% in its four
+stock cells, and for 107\% in US-1. With intraday proxies the average level accounts for essentially the whole gap; the remainder favours
+the geometric smoother in the portfolio cells and in US-1 and has either sign in the stock cells.
+Among the calibrated smoothers, calDet has a lower QLIKE than calE in all 24 samples in which we
+computed both, with $t$ between $-0.3$ and $-4.1$ and below $-3$ in six. calAI is worse than
+calDet in all seven settings of CF-1 ($t$ between $+0.6$ and $+4.1$) and in both settings of CN-3
+($+1.8$ and $+3.4$), better in all ten portfolio cells of ID-1 ($t$ between $-2.4$ and $-5.5$) and
+in US-1 ($t=-4.5$), and not different in the four stock cells of ID-1 ($\lvert t\rvert<1$).
+
+The first two results of the simulation match the data in sign:
+the Log-Euclidean and Bures--Wasserstein shapes deteriorate as $N/m$ rises, and calDet beats
+calE. The Bures--Wasserstein shape is worse than the Log-Euclidean one in all ten portfolio cells
+of ID-1 and in US-1; the simulation gives this order in all six cells with $t$ returns and the
+opposite order in the noisy cells with Gaussian returns. The third result matches the sign of
+calAI against calDet only under a premise, that proxies built from intraday returns are further
+from Gaussian than proxies built from daily returns. A description of the returns we hold supports
+the premise only loosely. After each return is divided by the root mean square of its own period,
+the excess kurtosis depends on the number $m$ of returns in the period even for independent
+returns: it is $-6/(m+2)$ for Gaussian returns and, by simulation, $0.5$, $0.8$, $1.7$, $2.0$ and
+$3.3$ for $t$ returns with five degrees of freedom at $m=16$, $21$, $48$, $63$ and $240$. Daily
+returns give about $0.2$ in 21-day blocks and about $1.1$ in 63-day blocks, between the Gaussian
+and the $t$ values. Intraday returns give $0.9$--$1.4$ at fifteen minutes, $2.9$--$3.7$ at five
+minutes and $7.3$--$7.7$ at one minute, above the $t$ value at every frequency. By this measure
+intraday returns are further from Gaussian within the period than daily returns. But the measure
+does not separate heavy-tailed shocks from volatility that changes within the period, and much of
+it is the latter: one-minute returns standardised within 16-minute windows give $0.0$--$0.1$,
+which is again between the Gaussian and the $t$ value. The simulation has heavy-tailed shocks and
+no intraday pattern.
+
+The simulation does not reproduce the ranking of the feasible smoothers, which is the comparison
+made in the data. With $t$ returns the total QLIKE of calAI is significantly lower than
+that of calDet in one of the twelve simulated cells (six fixed in advance, six added later) and
+significantly higher in seven, those with the more precise proxies, because the level rule
+penalises calAI. In the data calAI wins at the finest frequencies as well.
+
+The simulated differences are also smaller than those in the data. In the coarsest ten-portfolio cell of ID-1 calAI beats calDet by
+$0.014$; the largest simulated advantage of the affine-invariant over the unit-determinant shape
+is $0.002$, for a stock-like matrix with $t$ returns, and no simulated cell combines a
+portfolio-like matrix with $t$ returns. The simulated returns are independent and identically
+distributed within the day, which intraday returns are not. The simulation shows
+that two ingredients are sufficient for the signs of part of the pattern: a shape bias of the
+Log-Euclidean and Bures--Wasserstein means that grows with $N/m$ and weights that depend on the
+level of the day, and that the tails can reverse the ranking of the affine-invariant and the
+unit-determinant shape. Why calAI is the best feasible smoother with intraday portfolio proxies
+remains unexplained. Two hypotheses can be tested on new data. Relative to the
+arithmetic shape, the shape loss of the Log-Euclidean and Bures--Wasserstein smoothers rises with
+$N/m$ by more than that of the affine-invariant smoother. And at a common level, the
+affine-invariant shape beats the unit-determinant arithmetic shape with intraday proxies of
+portfolios and loses to it with daily-return proxies of the same assets.
+
+\section{Discussion}\label{sec:discussion}
+
+\emph{Implications for practice.} Rankings of covariance forecasts by AIRM, LE or BW distance
+to a realized covariance matrix should not be used on their own to compare methods whose levels differ. For the same weights, a geometric average has a smaller determinant than the
+arithmetic average unless all proxies coincide. An intrinsic ranking can be right, as for
+the paired networks of Section~\ref{sec:bpz}, but whether it is has to be established with a robust loss, which should be the
+primary criterion. Robustness guarantees the right ranking in expectation,
+not in a finite sample, and two robust losses can order the same forecasts differently, which
+\citet{reschenhofer2020} hold against relying on them alone for univariate volatility. Our samples show a mild form of this
+(Section~\ref{sec:frob}), which is a reason to report more than one robust loss. If an intrinsic distance is reported, the QLIKE-optimal and the
+distance-optimal rescalings of each forecast, which are available in closed form
+(Proposition~\ref{prop:scale}), show how much of a difference is level.
+
+A geometric forecast intended for use should have its level corrected, against a proxy that is unbiased for
+the covariance matrix the user needs. The constant $c(N,m)$ is a first step that requires no
+estimation; with intraday data it is not sufficient, and a trailing estimate of the level is
+preferable. The choice of proxy matters: in the data of Section~\ref{sec:ges} a correction towards the
+realized covariance matrix moves the geodesic smoother away from the level that the daily returns
+prefer.
+
+\emph{Limitations.} The reversal is established for smoothers that we implemented and for one published
+smoother of the same kind. It did not appear for
+the neural networks of \citet{bucci2024}. That comparison has a different design, since both members of a pair are
+networks on SPD matrices that differ in the training loss, and we cannot say whether the different
+outcome is due to the design, the model class or the training. The data are a less likely reason, because the reversal
+does appear for our smoothers on the same target matrices (US-1). How often published rankings would
+change is therefore an open question.
+
+The evidence comes from two equity markets, and $N$ does not exceed 50. Several samples overlap: the
+A-share intraday sample is short and falls within the period of the A-share daily sample, and US-1 covers
+part of the post-2006 period of CF-1.  For US-1
+we know neither the sampling frequency nor how the matrices were computed. The benchmarks
+with intraday data include neither DCC-NL nor nonlinear shrinkage, nor recent models built for realized measures, and the DCC-NL and
+HAR-DRD implementations deviate from the originals in ways listed in
+Appendix~\ref{app:impl}. Sector labels for A-shares are as of 2026, and stocks that had delisted by
+then carry no label and are left out of the sector portfolios (6.8 to 16.5\% of the eligible
+stocks in CN-1, 10.5\% on average); the reversal holds as well in the portfolios sorted on trading
+volume, which do not use the labels.
+
+\section{Conclusion}
+
+The distances that define the geometry of covariance matrices are not robust losses for
+evaluating forecasts against realized covariance matrices. They prefer forecasts whose
+determinant is too small, by an amount that depends on the ratio of assets to observations and
+that has a closed form in the Gaussian case. Geometric averages of past proxies have the same bias.
+In six pre-specified tests, across two markets and proxies built from daily
+and from intraday returns, geometric smoothers won under their own distance and lost under
+QLIKE. Dividing by the closed-form constant removed 64--76\% of the QLIKE gap in the main samples and 33--53\% of the gap of
+affine-invariant smoothing with one-minute proxies; a level estimated from past data removed all of it for fifty US stocks. Under
+the squared Frobenius loss the smoothers did not differ significantly in most samples. A published geodesic
+smoother showed the same reversal on public data. Scored against daily returns instead of realized
+covariance matrices, however, it had the lower QLIKE in all three settings ($\lvert t\rvert$ between 2.5 and 3.0), so a QLIKE
+ranking is conditional on the proxy. Published neural-network forecasts did not show the reversal: there the
+networks trained with a Log-Euclidean loss were better under both criteria, so that whether the bias
+decides a ranking depends on how much else separates the forecasts.
+
+After level correction, the evidence for an advantage of the affine-invariant shape is mixed: it was better in the
+pre-specified test on fifty US stocks, no advantage was found in the one on US portfolios, and the gain is small next to the level error. A shape bias of the
+Log-Euclidean and Bures--Wasserstein means and the weights that a smoother gives to days of different
+variance account for the signs of part of this pattern, but the advantage of the affine-invariant shape
+with precise intraday proxies remains to be explained.
+
+\section*{Data and code availability}
+
+The code, the dated notes, the propositions and the per-period losses from which the tables are computed are available at
+\url{https://github.com/T0nyN1/riemannian-equity-covariance-forecasts}. The return data and the realized covariance matrices are not
+redistributed; the sources are given in Section~\ref{sec:data}.
+
+\section*{Declaration of generative AI and AI-assisted technologies}
+
+\aideclaration
+
+\appendix
+
+\section{Proofs}\label{app:proofs}
+
+\begin{proof}[Proof of Proposition~\ref{prop:det}]
+\emph{LE.} $\E\lVert\log H-\log P\rVert_F^2$ is quadratic in $\log H$ and is minimised at
+$\log H=\E[\log P]$, so $H^*_{\mathrm{LE}}=\exp(\E[\log P])$. Taking traces and using
+$\tr\log A=\log\det A$ gives $\log\det H^*_{\mathrm{LE}}=\E[\log\det P]$.
+\emph{AIRM.} The SPD cone with the AIRM is a Hadamard manifold, so $\E[\dai(H,P)^2]$ is
+strictly geodesically convex and has a unique minimiser, the Fr\'echet mean of $P$, which
+satisfies $\E[\log(H^{-1/2}PH^{-1/2})]=0$. Taking traces gives
+$\E[\log\det P]-\log\det H=0$.
+\emph{Inequality.} $\log\det$ is strictly concave on the SPD cone, so by Jensen's inequality
+$\E[\log\det P]<\log\det\E[P]=\log\det\Sigma$ when $P$ is not degenerate.
+\end{proof}
+
+\begin{proof}[Proof of Proposition~\ref{prop:c}]
+By affine invariance, $\dai(AHA^\top,APA^\top)=\dai(H,P)$ for invertible $A$, so the Fr\'echet
+mean of $P$ is $\Sigma^{1/2}M\Sigma^{1/2}$ with $M$ the Fr\'echet mean of $Z$. For orthogonal
+$Q$, $QZQ^\top$ is distributed as $Z$, so $QMQ^\top$ is also a Fr\'echet mean of $Z$; by
+uniqueness $QMQ^\top=M$ for all $Q$, hence $M=cI$. By Proposition~\ref{prop:det},
+$N\log c=\E[\log\det Z]<0$. In the Wishart case $\det(mP)$ is distributed as
+$\det\Sigma\prod_{i=1}^N\chi^2_{m-i+1}$ (Bartlett decomposition) and
+$\E[\log\chi^2_k]=\psi(k/2)+\log2$.
+\end{proof}
+
+\begin{proof}[Proof of Proposition~\ref{prop:mix}]
+$\E[w_iz_iz_i^\top]=\E[w_i]I$, so $\E[P]=\Sigma$. Given $w$, $Qz_i$ is distributed as $z_i$ for
+orthogonal $Q$, so the noise is orthogonally invariant and, by Proposition~\ref{prop:c},
+$N\log c_w=\E[\log\det\sum_iw_iz_iz_i^\top]$, where the expectation is finite because
+$\E[\dai(H,P)^2]$ is finite for some $H$. By Fubini's theorem it equals $\E[f(w)]$ with $f(w)=\E_z[\log\det(\sum_iw_iz_iz_i^\top)]$, which is finite for fixed
+$w>0$ because $m\ge N$. The matrix is linear in $w$ and $\log\det$ is concave, so $f$ is concave;
+the $z_i$ are independent with the same distribution, so $f$ does not change when the weights are
+permuted. Averaging over all permutations, Jensen's inequality gives
+$f(w)\le f(\bar w,\dots,\bar w)$ with $\bar w=\sum_iw_i/m$. Since $f(sw)=N\log s+f(w)$ and
+$f(1/m,\dots,1/m)=N\log c(N,m)$,
+\[
+f(w)\le N\log c(N,m)+N\log\textstyle\sum_iw_i .
+\]
+Taking expectations, $\E[\log\sum_iw_i]\le\log\E[\sum_iw_i]=0$, which proves the inequality.
+Equality in the last step requires $\sum_iw_i=1$ almost surely. If $w_i\ne w_j$, let $w'$ be $w$
+with these two weights exchanged. The two matrices differ by
+$(w_i-w_j)(z_iz_i^\top-z_jz_j^\top)$, which is almost surely not zero, and $\log\det$ is strictly
+concave, so $f(w)<f((w+w')/2)\le f(\bar w,\dots,\bar w)$. Equality therefore requires equal
+weights.
+\end{proof}
+
+\begin{proof}[Proof of Proposition~\ref{prop:scale}]
+$\log(sH)=(\log s)I+\log H$, so
+\[
+\lVert\log(sH)-\log P\rVert_F^2=\lVert\log H-\log P\rVert_F^2+2\log s\,\tr(\log H-\log P)+N(\log s)^2
+\]
+and $\tr(\log H-\log P)=\log\det H-\log\det P$. For the AIRM, replace
+$\log H-\log P$ by the matrix $\log(P^{-1/2}HP^{-1/2})$, which has the same trace.
+\end{proof}
+
+\begin{proof}[Proof of Proposition~\ref{prop:bw}]
+The barycentre satisfies the fixed-point equation $H=\E[(H^{1/2}PH^{1/2})^{1/2}]$. Since
+$\dbw^2\ge0$,
+\[
+2\tr\bigl(H^{1/2}PH^{1/2}\bigr)^{1/2}\le\tr H+\tr P ,
+\]
+with equality only if $P=H$. Taking the trace of the fixed-point equation and using this bound
+under the expectation gives $\tr H\le(\tr H+\tr\Sigma)/2$, strictly when $P$ is not
+degenerate.
+\end{proof}
+
+\begin{proof}[Proof of Proposition~\ref{prop:func}]
+For $h,p>0$,
+\[
+\dai(h\Sigma,p\Sigma)=\dle(h\Sigma,p\Sigma)=\sqrt N\,\lvert\log h-\log p\rvert ,\qquad
+\dbw(h\Sigma,p\Sigma)=\sqrt{\tr\Sigma}\,\lvert\sqrt h-\sqrt p\rvert .
+\]
+Let $u=\log$ in the first
+case and $u(x)=\sqrt x$ in the second, and let $k$ solve $u(k)+u(1)=u(a)+u(b)$, which gives
+$k=ab$ and $k=(\sqrt a+\sqrt b-1)^2$. Then
+\[
+\lvert u(k)-u(a)\rvert=\lvert u(1)-u(b)\rvert ,\qquad
+\lvert u(k)-u(b)\rvert=\lvert u(1)-u(a)\rvert ,
+\]
+so the forecasts $k\Sigma$ and $\Sigma$ are at
+the same two distances from the two values of $P$, and these are equally likely. Since $u$ is
+strictly concave and $1=(a+b)/2$, $u(a)+u(b)<2u(1)$ and $k<1$. For the BW distance,
+$\sqrt a+\sqrt b>\sqrt{a+b}>1$, so $u(k)$ is positive and $k$ is well defined. If
+$g(d(\cdot,\Sigma))$ is uniquely minimised at $\Sigma$, then $g(d(k\Sigma,\Sigma))>g(0)$ because
+$k\ne1$, while the expected losses of $k\Sigma$ and $\Sigma$ under $P$ are equal, so the ranking is not
+preserved. Otherwise the loss does not identify the truth and is not robust by definition.
+\end{proof}
+
+\begin{proof}[Proof of Proposition~\ref{prop:shape}]
+(a) The point is $\Sigma^{1/2}Z^\alpha\Sigma^{1/2}$. For orthogonal $Q$,
+$QZ^\alpha Q^\top=(QZQ^\top)^\alpha$ is distributed as $Z^\alpha$, so $\E[Z^\alpha]$ commutes with
+every orthogonal matrix and equals $\kappa_\alpha I$. Since $x\mapsto x^\alpha$ is operator concave
+on $[0,\infty)$ for $\alpha\in[0,1]$, $\E[Z^\alpha]\preceq(\E[Z])^\alpha=I$.
+(b) $U(P)=U(\Sigma)^{1/2}U(Z)U(\Sigma)^{1/2}$ and $U(Z)$ is orthogonally invariant, so $\E[U(Z)]$
+is a multiple of the identity. The second claim is immediate.
+(c) Let $D$ be diagonal with entries $\pm1$. $D$ commutes with $\Sigma^{1/2}$ and $DZD$ is
+distributed as $Z$, so $D\,\E[\log P]\,D=\E[\log P]$ and the off-diagonal entries vanish. Write
+$P=\Sigma+E$ with $E=\Sigma^{1/2}(W/\sqrt m)\Sigma^{1/2}$, where $W$ is symmetric with mean zero,
+off-diagonal variance $1$ and diagonal variance $2$. In the eigenbasis of $\Sigma$ the
+second-order term of the matrix logarithm has diagonal entries $\sum_k f[s_i,s_i,s_k]E_{ik}^2$,
+where $f[x,x,y]=\bigl((\log y-\log x)/(y-x)-1/x\bigr)/(y-x)$ is the second divided difference of
+the logarithm and $f[x,x,x]=-1/(2x^2)$. Taking expectations with $\E[E_{ik}^2]=s_is_k/m$ for
+$k\ne i$ and $2s_i^2/m$ for $k=i$ gives the formula.
+\end{proof}
+
+\begin{proof}[Proof of Equation~\eqref{eq:split}]
+The trace of $\log(B^{-1/2}AB^{-1/2})$ is $\log\det A-\log\det B$. Splitting this matrix into
+its trace part and its traceless part, which are orthogonal in the Frobenius inner product,
+gives the two terms.
+\end{proof}
+
+\section{Simulation of shape smoothers}\label{app:sim}
+
+The design and four conjectures were written down before the program was written, in view of the
+patterns of Section~\ref{sec:shapemech}. A further grid of twelve cells, in which the variance of
+the common factor has shocks of its own, was added after the first results. Counts in the text
+refer to the 48 cells fixed in advance unless the added cells are named.
+
+\emph{Truth.} $\Sigma_t=\tau_tU_t$. The log level is the sum of a first-order autoregression with
+coefficient $0.98$ and stationary standard deviation $0.5$ and an independent transitory term with
+standard deviation $0$, $0.3$ or $0.6$. The shape $U_t$ is the unit-determinant version of a
+one-factor matrix $\beta_t\beta_t^\top+\theta\,\mathrm{diag}(d_t)$, with a mean correlation of about
+$0.4$ (stock-like) or $0.9$ (portfolio-like). The logarithms of the loadings and of the
+idiosyncratic variances are first-order autoregressions with stationary standard deviation $0.2$
+and coefficient $0.995$ (slow) or $0.95$ (fast), or are held fixed.
+
+\emph{Proxies and forecasts.} $P_t$ is the mean of the outer products of $m$ returns with
+covariance $\Sigma_t$, Gaussian or multivariate $t$ with five degrees of freedom scaled to the same
+covariance. The smoothers are arithmetic smoothing of the proxies, of the proxies divided by their
+trace, and of the proxies divided by $\det(P)^{1/N}$, and Log-Euclidean, affine-invariant and
+Bures--Wasserstein smoothing. Each path has $1300$ days, of which the first $300$ are not
+scored, and each cell has eight independent paths, the same for all methods. Every forecast is
+rescaled by the QLIKE-optimal scalar of its day. For every smoother the smoothing parameter is the
+one of $\{0.05,0.1,0.2,0.3,0.5\}$ with the smallest mean shape loss in the cell. With $N=10$ the
+proxies have $m=240,120,80,40,24$ or $16$ returns; further cells have $N=5$ and $N=30$ at three
+values of $N/m$.
+
+\emph{The smoothing parameter.} With this grid the best parameter of the arithmetic shape is the smallest value, $0.05$, in 39 of
+the 60 cells, among them 10 of the 11 with $N/m=0.625$, so the grid binds. As a robustness check we repeated the comparison with $0.01$ and $0.02$
+added. The counts of Section~\ref{sec:shapemech} for the Log-Euclidean, Bures--Wasserstein and
+unit-determinant shapes are unchanged, and so is the ranking of the affine-invariant against the
+unit-determinant shape: not better in any of the 42 Gaussian cells, better in all six cells with
+$t$ returns. Sizes change. In the baseline cell with $N/m=0.625$ the excess of the Log-Euclidean
+over the arithmetic shape falls from $0.0098$ to $0.0058$, and the disadvantage of the
+affine-invariant against the unit-determinant shape from $0.0037$ to $0.0007$. The shape loss of
+the affine-invariant smoother then exceeds that of the arithmetic shape in 5 of the 8 noisy
+Gaussian cells instead of 7, and by more than $0.001$ only for the portfolio-like matrix and for
+the fast-moving shape. The advantage of the unit-determinant over the arithmetic shape at
+$N/m=0.625$ then runs from $0.0005$ without a transitory component to $0.0024$ with a large one.
+On the wider grid the smallest value is chosen only in the six cells with a fixed shape.
+
+\emph{Outcome of the conjectures.} (1) The affine-invariant mean has no shape bias and the
+Log-Euclidean and Bures--Wasserstein means have one that grows with $N/m$ and with the spread of
+the eigenvalues: held, except that the bias of the Bures--Wasserstein barycentre does not grow
+with the spread. (2) Relative to the arithmetic shape, the Log-Euclidean and Bures--Wasserstein
+smoothers get worse as $N/m$ rises and the affine-invariant smoother does not: the first half
+held; the second failed with Gaussian returns on the grid fixed in advance and is undecided on the
+wider grid. (3) A more volatile level favours the
+unit-determinant and the affine-invariant shape over the arithmetic one: held; we had also
+conjectured that the arithmetic shape does not lose when the level is constant, and no cell tests
+that. (4) The unit-determinant shape is better than the affine-invariant one when the proxy is
+noisy and worse when it is precise and the returns are heavy-tailed: partly. The ranking changes with the tails of the returns and
+not with the precision of the proxy.
+
+\emph{Population means.} For $N=10$ and Wishart proxies with $N/m=0.625$ the shape loss of the
+Log-Euclidean mean is $0.0041$ for the stock-like and $0.0077$ for the portfolio-like matrix, that
+of the Bures--Wasserstein barycentre $0.0037$ and $0.0036$, and that of the affine-invariant mean
+$0.0002$ and $0.0003$. An arithmetic mean of as many draws as the last two use, which is unbiased
+and so measures the simulation error, has $0.0001$ and $0.0002$.
+
+\emph{Unit trace.} On the grid of smoothing parameters fixed in advance, the arithmetic shape of
+trace-normalised proxies differs from the unit-determinant one by less than $0.0002$ for the
+stock-like matrix with Gaussian returns. On both grids it is worse for the portfolio-like matrix
+and better in all six cells with $t$ returns.
+
+\emph{Added cells.} With shocks to the factor variance the affine-invariant shape is again not
+better than the unit-determinant one in any of the six Gaussian cells, and it is better in five of
+the six cells with $t$ returns, in three of them with a $t$-ratio beyond $3$.
+
+\emph{Feasible smoothers.} With the level rule of Section~\ref{sec:decomp} and parameters chosen
+by trailing QLIKE against the proxy, the shape terms have the same signs as above. The totals do
+not, because of the level rule: calAI has a higher total QLIKE excess than calDet in 41 of the 42
+Gaussian cells fixed in advance, and with $t$ returns the comparison goes as described in
+Section~\ref{sec:shapemech}. The feasible smoothers use the grid of the empirical analysis and were
+not rerun on the wider one.
+
+\section{Pre-specified tests and their outcomes}\label{app:prereg}
+
+Every pre-specified hypothesis is listed here, including those that failed. The notes are dated files published with
+the code; they were not lodged with an external registry.
+
+\begin{itemize}
+\item \emph{G (17 Nov 2026).} Simulation: intrinsic distances rank a biased forecast above the
+truth; passed. Data: metric reversal for the two smoothing twins; passed. For the two HAR
+twins it failed as specified, because the Euclidean HAR produced one indefinite forecast
+(made at the end of November 1987 for December) whose nearest-positive-definite repair has, with ten industries, a QLIKE of order $10^9$; without
+that month the QLIKE differences are $+0.20$ ($t=+6.6$) and $+0.18$ ($t=+5.7$). Level
+correction of LE-HAR; passed. ``A geometric method is better under QLIKE''; not supported.
+\item \emph{CN-1 (18 Nov 2026).} Reversal, closed-form scaling, degraded proxy; passed in all
+three settings. Level correction of LE-HAR; failed in the primary setting ($t=+1.7$ for LE),
+passed in both confirmation settings. No uncorrected geometric method beats the best Euclidean
+method under QLIKE; not rejected. The first run stopped on an implementation error in the
+stock groups (a suspended stock made a proxy singular after its group had already been
+dropped); the fix truncates each group at its last valid block and does not alter any
+forecast.
+\item \emph{CN-2 (18 Nov 2026), hold-out.} All four tests passed in all three settings. No uncorrected
+geometric method beats the best Euclidean method; not rejected.
+\item \emph{CF-1 (19 Nov 2026), hold-out.} Reversal, level correction, closed-form scaling,
+degraded proxy, log-linear relation between $\rho$ and $c(N,m)$; passed. Closed-form constant removes more than half of the
+gap; passed. Calibrated smoothing (calE, calAI) beats EWMA; failed. Geometry does not win
+after calibration; passed. Equivalence within $\pm0.010$; failed. No uncorrected geometric method
+beats the best Euclidean method; not rejected.
+\item \emph{CN-3 (19 Nov 2026).} calDet beats EWMA; passed. calDet beats calE and calAI;
+not supported in the primary setting.
+\item \emph{ID-1 (19 Nov 2026).} Reversal at $N/m=0.63$, level correction, more than half of
+the gap, finer proxies give smaller distortion, log-linear relation between $\rho$ and $c(N,m)$; passed. calDet beats EWMA;
+passed. calDet beats calE and calAI; failed, with the opposite sign against calAI. No uncorrected
+geometric method beats the best Euclidean method; not rejected in any cell. The first
+run stopped while building the portfolios, because twelve of 4332 stocks have no sector
+label; they were left out of all portfolios, as in CN-1, and the run was repeated.
+\item \emph{US-1 (23 Dec 2026).} Reversal, level correction of LE-HAR, more than half of the gap
+removed by a trailing level estimate, calDet beats EWMA; passed. No uncorrected geometric method
+beats the best Euclidean method; not rejected. Affine-invariant against Euclidean
+shape at the same level rule, two-sided; affine-invariant shape better, where the note had expected
+no difference. The closed-form constant could not be tested because $m$ is unknown. Before the note was written, the matrices
+had been used only to check their alignment with two of the published forecasts; no QLIKE or intrinsic loss was computed. 
+\item \emph{BPZ-1 (23 Dec 2026), published forecasts.} Networks trained with a Log-Euclidean loss against
+networks trained with squared error, four pairs. Better under LE$^2$; passed. Worse under QLIKE;
+failed, with the opposite sign ($t=-32.7$). Lower $\log\tr H$; passed on average, but individually
+in two pairs only. The other two count as significant in the opposite direction: the pair with three lags ($t=+12.4$), and the
+pair with one lag ($t=+5.3$), where the level cannot differ and the difference of $10^{-8}$ is rounding. More than half of the QLIKE gap is level; not applicable, because there is no gap of the
+predicted sign. No uncorrected network beats the best of the authors' Euclidean benchmarks under QLIKE; not rejected, with one of three
+benchmarks excluded because its matrices are not positive definite. Secondary comparison, two pairs with a HAR structure,
+threshold 2: better under LE$^2$, reached ($t=-31.1$); worse under QLIKE, not reached, with the opposite sign ($t=-7.5$); lower
+$\log\tr H$, reached for the average ($t=-2.2$) and individually in one pair; share of the gap due to level, not applicable. Two addenda to the note,
+written before the remaining seventeen files were downloaded and before any QLIKE or intrinsic loss was computed on the forecasts, fixed the exclusion rule and the wording of
+every outcome.
+\item \emph{GES-1 (25 Dec 2026), authors' code on public data.} Geodesic exponential smoothing against
+arithmetic EWMA, both from the code of \citet{matsubara2026}, three settings of five US stocks.
+Better under AIRM$^2$ and worse under QLIKE; passed in all three. Lower $\log\det H$; passed. More
+than half of the QLIKE gap is level; passed. No geometric method of the code beats its best
+Euclidean one under QLIKE; not rejected. Better under the unsquared Frobenius distance but not
+under the squared one; right signs, threshold missed in the primary setting ($t=-2.35$).
+Report-only: under the authors' likelihood of daily returns the geodesic smoother has the lower
+loss, with $t$ between $-2.49$ and $-2.95$. The note was written before the code and the data were downloaded.
+\end{itemize}
+
+\section{Implementation of the benchmarks}\label{app:impl}
+
+\emph{DCC-NL.} Zero-mean GARCH(1,1) by quasi-maximum likelihood for each asset, a nonlinear
+shrinkage estimate of the correlation target, scalar DCC estimated by composite likelihood
+over contiguous pairs, 1260 trailing days, re-estimated at every forecast origin; the forecast
+for a period is the average of the one- to $h$-step forecasts \citep{engle2019,denard2021}. We
+use the analytical nonlinear shrinkage of \citet{ledoit2020} in place of the numerical
+inversion of the original. We also subtract the sample means of the devolatilized returns before the
+shrinkage and divide by the number of observations minus one, while the original assumes zero means and divides
+by the number of observations.
+
+\emph{HAR-DRD.} The form of \citet{oh2016} adapted to the period frequency: a HAR in log
+variances for each asset, and a scalar HAR for the correlations with correlation targeting, both
+estimated by least squares. Lags are 1, 3 and 12 periods for monthly and 21- or 63-day periods and
+1, 5 and 22 days for daily periods. There are four further differences from the original. Our averaging windows
+overlap, while the original uses day 1 and the averages over days 2--5 and 6--20. For the variances we take the logarithm of the average
+variance, not the average of the log variances. We add a lognormal correction when the variance
+forecast is transformed back. A correlation forecast that is not positive definite is replaced
+by the nearest positive-definite matrix and rescaled to unit diagonal. This version enters from
+the fourth test on. The HAR-DRD of the ladder, which is in all six tests of Table~\ref{tab:tests}, is the same except
+that the HAR is in the levels of the variances, without a lognormal correction, and a variance forecast is not allowed to fall below 10\% of the
+smallest variance in the fitting window.
+
+\emph{Fitting windows.} The HAR models and the choice of smoothing parameters use the last 120 months
+in test G, 48 periods in CN-1, CN-2 and CN-3, 120 (21-day blocks) or 40 (63-day blocks) periods in CF-1, and 100
+days in ID-1 and US-1.
+
+\emph{Bias correction for the matrix-logarithm HAR.} Following \citet{bauer2011}, each
+asset's standard deviation is multiplied by the ratio of the median realized to the median
+fitted standard deviation; correlations are unchanged. The medians are taken over the fitting
+window, which makes the correction feasible in real time; the working-paper version does not say
+which sample is used.
+
+The specifications of DCC-NL and of the bias correction follow the working-paper versions.
+
+\bibliographystyle{plainnat}
+\bibliography{refs}
+
+\end{document}

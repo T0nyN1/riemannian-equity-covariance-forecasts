@@ -1,0 +1,8 @@
+method,AIRM2,Frobenius,NLL
+GES,0.002,0.1018,0.0518
+Geodesic AR,0.0,0.0146,0.0
+Scalar vech-HAR,0.0,0.0364,0.0004
+HAR-DRD,1.0,1.0,1.0
+EWMA,0.0,0.0268,0.0
+Random walk,0.0,0.0146,0.0
+Frechet mean,0.0,0.0036,0.002

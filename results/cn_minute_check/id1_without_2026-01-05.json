@@ -1,0 +1,45 @@
+{
+ "verdicts_all_days": {
+  "I1": "确认",
+  "I2": "确认",
+  "I3": "确认",
+  "I4": "确认",
+  "M1": "确认",
+  "M2": "未确认",
+  "I5": true,
+  "I5_r": 0.977,
+  "HD_all_hold": true
+ },
+ "verdicts_without_day": {
+  "I1": "确认",
+  "I2": "确认",
+  "I3": "确认",
+  "I4": "确认",
+  "M1": "确认",
+  "M2": "未确认",
+  "I5": true,
+  "I5_r": 0.976,
+  "HD_all_hold": true
+ },
+ "verdicts_equal": true,
+ "24 reported pairs x 14 cells": {
+  "n": 336,
+  "max_abs_change": 0.193,
+  "where": "harLog_bc-harLog qlike | P10@10",
+  "max_rel_change_if_abs_t_ge_2": 0.0262,
+  "sign_flips": [],
+  "crosses_2": [],
+  "crosses_3": [
+   "calTr-ewmaE qlike | K30@5"
+  ]
+ },
+ "registered tables": {
+  "n": 130,
+  "max_abs_change": 0.64,
+  "where": "gesAI | 确认：K30@5",
+  "max_rel_change_if_abs_t_ge_2": 0.0185,
+  "sign_flips": [],
+  "crosses_2": [],
+  "crosses_3": []
+ }
+}

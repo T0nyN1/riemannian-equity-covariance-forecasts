@@ -1,0 +1,64 @@
+{
+ "minute_files": 5240,
+ "minute_files_without_daily_file": 0,
+ "stock_days_traded_in_both": 1931800,
+ "stock_days_traded_daily_only": 274,
+ "stock_days_traded_minute_only": 0,
+ "share_with_241_bars": 1.0,
+ "volume": {
+  "share_within_0.1pct": 0.9980256755357697,
+  "share_within_1pct": 0.9992747696448908,
+  "median": 1.267146497285765e-06,
+  "p99": 0.00019329902130361902
+ },
+ "amount": {
+  "share_within_0.1pct": 0.997001242364634,
+  "share_within_1pct": 0.9992685578217206,
+  "median": 2.8182035343771172e-05,
+  "p99": 0.0005428098971839226
+ },
+ "open": {
+  "share_equal_to_the_cent": 0.9993415467439694,
+  "share_within_0.1pct": 0.9997334092556165,
+  "median": 0.0,
+  "p99": 0.0,
+  "max": 0.02071563088512247
+ },
+ "close": {
+  "share_equal_to_the_cent": 0.9996226317424164,
+  "share_within_0.1pct": 0.9998162335645512,
+  "median": 0.0,
+  "p99": 0.0,
+  "max": 0.01719197707736387
+ },
+ "high": {
+  "share_equal_to_the_cent": 0.7382218656175588,
+  "share_within_0.1pct": 0.8561564344135003,
+  "median": 0.0,
+  "p99": 0.005847953216374214,
+  "max": 0.10306130238949548
+ },
+ "low": {
+  "share_equal_to_the_cent": 0.7835298685164096,
+  "share_within_0.1pct": 0.884725126824723,
+  "median": 0.0,
+  "p99": 0.005568445475638097,
+  "max": 0.24425287356321837
+ },
+ "share_high_or_low_differs": 0.4016844393829589,
+ "close_differs_stock_days": 729,
+ "days_with_a_close_difference": {
+  "2026-01-05": 729
+ },
+ "days_with_over_5pct_of_stocks_off_in_amount": {
+  "2026-01-05": [
+   1215,
+   5170
+  ]
+ },
+ "traded_shanghai_stocks_without_volume_in_the_1500_bar": {
+  "2026-01-05": 1219,
+  "largest_count_on_any_other_day": 32
+ },
+ "traded_shanghai_stocks_on_2026-01-05": 2294
+}

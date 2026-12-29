@@ -1,0 +1,182 @@
+{
+ "Approx50": {
+  "bad_days": 615,
+  "assets_matched_elsewhere": 0,
+  "order_corr": 0.9909412929010657,
+  "order_corr_max_permuted": 0.13653276987498497,
+  "date_peak": -1,
+  "corr_at_peak": 0.9320550453071538,
+  "pass": false
+ },
+ "Cholesky50_50PC": {
+  "bad_days": 0,
+  "assets_matched_elsewhere": 0,
+  "order_corr": 0.9471565188388766,
+  "order_corr_max_permuted": 0.1652783429290566,
+  "date_peak": -1,
+  "corr_at_peak": 0.9813051646058643,
+  "pass": true
+ },
+ "DCC50": {
+  "bad_days": 1023,
+  "assets_matched_elsewhere": 49,
+  "order_corr": NaN,
+  "order_corr_max_permuted": NaN,
+  "date_peak": -10,
+  "corr_at_peak": NaN,
+  "pass": false
+ },
+ "SPDNetM50": {
+  "bad_days": 0,
+  "assets_matched_elsewhere": 49,
+  "order_corr": 0.3035725431254014,
+  "order_corr_max_permuted": 0.202890992608041,
+  "date_peak": -1,
+  "corr_at_peak": 0.9999999999999992,
+  "pass": true
+ },
+ "SPDNetF50": {
+  "bad_days": 0,
+  "assets_matched_elsewhere": 43,
+  "order_corr": 0.29772675984460584,
+  "order_corr_max_permuted": 0.20253039898595593,
+  "date_peak": -1,
+  "corr_at_peak": 0.999999999999999,
+  "pass": true
+ },
+ "SPDNetLE50": {
+  "bad_days": 0,
+  "assets_matched_elsewhere": 38,
+  "order_corr": 0.6447702186900217,
+  "order_corr_max_permuted": 0.16982910705175341,
+  "date_peak": -1,
+  "corr_at_peak": 0.9999999999999996,
+  "pass": true
+ },
+ "SPDNetM50_3lag": {
+  "bad_days": 0,
+  "assets_matched_elsewhere": 49,
+  "order_corr": 0.3492975672273537,
+  "order_corr_max_permuted": 0.22961842462315515,
+  "date_peak": -1,
+  "corr_at_peak": 0.9641890723484854,
+  "pass": true
+ },
+ "SPDNetF50_3lag": {
+  "bad_days": 0,
+  "assets_matched_elsewhere": 46,
+  "order_corr": 0.39825119320979874,
+  "order_corr_max_permuted": 0.16050611627407,
+  "date_peak": -1,
+  "corr_at_peak": 0.9631450514784524,
+  "pass": true
+ },
+ "SPDNetLE50_3lag": {
+  "bad_days": 0,
+  "assets_matched_elsewhere": 15,
+  "order_corr": 0.8732292273880005,
+  "order_corr_max_permuted": 0.14618478955376701,
+  "date_peak": -1,
+  "corr_at_peak": 0.9846251119835849,
+  "pass": true
+ },
+ "SPDNetM50_5lag": {
+  "bad_days": 0,
+  "assets_matched_elsewhere": 48,
+  "order_corr": 0.37694456040121743,
+  "order_corr_max_permuted": 0.24612204003435273,
+  "date_peak": -2,
+  "corr_at_peak": 0.9585323493822203,
+  "pass": true
+ },
+ "SPDNetF50_5lag": {
+  "bad_days": 0,
+  "assets_matched_elsewhere": 41,
+  "order_corr": 0.45108519996570756,
+  "order_corr_max_permuted": 0.21718605720334588,
+  "date_peak": -2,
+  "corr_at_peak": 0.955823381053067,
+  "pass": true
+ },
+ "SPDNetLE50_5lag": {
+  "bad_days": 0,
+  "assets_matched_elsewhere": 8,
+  "order_corr": 0.9228946097889786,
+  "order_corr_max_permuted": 0.16894676164995634,
+  "date_peak": -1,
+  "corr_at_peak": 0.9673410900779813,
+  "pass": true
+ },
+ "SPDNetM50_10lag": {
+  "bad_days": 0,
+  "assets_matched_elsewhere": 49,
+  "order_corr": 0.4054851581806493,
+  "order_corr_max_permuted": 0.23764237622283674,
+  "date_peak": -2,
+  "corr_at_peak": 0.9359398446036529,
+  "pass": true
+ },
+ "SPDNetF50_10lag": {
+  "bad_days": 0,
+  "assets_matched_elsewhere": 42,
+  "order_corr": 0.45417629507862184,
+  "order_corr_max_permuted": 0.1700910563688213,
+  "date_peak": -2,
+  "corr_at_peak": 0.9372539992758697,
+  "pass": true
+ },
+ "SPDNetLE50_10lag": {
+  "bad_days": 0,
+  "assets_matched_elsewhere": 10,
+  "order_corr": 0.9159347193576397,
+  "order_corr_max_permuted": 0.1426304184963151,
+  "date_peak": -1,
+  "corr_at_peak": 0.9523613441880616,
+  "pass": true
+ },
+ "SPDNetMHAR": {
+  "bad_days": 0,
+  "assets_matched_elsewhere": 36,
+  "order_corr": 0.7334529602386151,
+  "order_corr_max_permuted": 0.17472289647810885,
+  "date_peak": -1,
+  "corr_at_peak": 0.9613457436118235,
+  "pass": true
+ },
+ "SPDNetLEHAR": {
+  "bad_days": 0,
+  "assets_matched_elsewhere": 0,
+  "order_corr": 0.9849492178392466,
+  "order_corr_max_permuted": 0.13957279708976583,
+  "date_peak": -3,
+  "corr_at_peak": 0.9122796890869497,
+  "pass": true
+ },
+ "SPDNetMHARProc": {
+  "bad_days": 0,
+  "assets_matched_elsewhere": 48,
+  "order_corr": 0.5369700023858545,
+  "order_corr_max_permuted": 0.182450445618939,
+  "date_peak": -1,
+  "corr_at_peak": 0.9536658885016365,
+  "pass": true
+ },
+ "SPDNetLEHARProc": {
+  "bad_days": 0,
+  "assets_matched_elsewhere": 11,
+  "order_corr": 0.9371040856503069,
+  "order_corr_max_permuted": 0.1685412204266678,
+  "date_peak": -1,
+  "corr_at_peak": 0.9889447426963889,
+  "pass": true
+ },
+ "RandomWalk": {
+  "bad_days": 0,
+  "assets_matched_elsewhere": 0,
+  "order_corr": 0.9999993457603433,
+  "order_corr_max_permuted": 0.13257112746476246,
+  "date_peak": -1,
+  "corr_at_peak": 1.0,
+  "pass": true
+ }
+}

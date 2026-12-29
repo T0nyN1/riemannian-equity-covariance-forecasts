@@ -1,0 +1,8 @@
+method,mean loss,MCS p-value,in 90% MCS,in 75% MCS
+Random walk,7.651019379380048,0.0,False,False
+Geodesic AR,7.660057177701322,0.0,False,False
+EWMA,7.468697008558922,0.0,False,False
+Scalar vech-HAR,7.474844651782068,0.0004,False,False
+Frechet mean,10.941413564835377,0.002,False,False
+GES,7.443915716531728,0.0518,False,False
+HAR-DRD,7.426433307025544,1.0,True,True

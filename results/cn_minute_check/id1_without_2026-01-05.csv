@@ -1,0 +1,467 @@
+where,t_all,t_without,source,change,rel_change
+ewmaLE − ewmaE | 主：P30@5,-19.86,-19.76,registered tables,0.1,0.005
+ewmaLE − ewmaE | 主：P30@5,18.72,18.73,registered tables,0.01,0.001
+ewmaLE − ewmaE | 确认：P10@15,-15.24,-15.22,registered tables,0.02,0.001
+ewmaLE − ewmaE | 确认：P10@15,17.02,17.1,registered tables,0.08,0.005
+ewmaLE − ewmaE | 确认：K30@5,-10.56,-10.6,registered tables,-0.04,0.004
+ewmaLE − ewmaE | 确认：K30@5,10.84,10.82,registered tables,-0.02,0.002
+gesAI − ewmaE | 主：P30@5,-18.42,-18.35,registered tables,0.07,0.004
+gesAI − ewmaE | 主：P30@5,19.14,19.13,registered tables,-0.01,0.001
+gesAI − ewmaE | 确认：P10@15,-14.34,-14.34,registered tables,0.0,0.0
+gesAI − ewmaE | 确认：P10@15,16.67,16.65,registered tables,-0.02,0.001
+gesAI − ewmaE | 确认：K30@5,-10.61,-10.63,registered tables,-0.02,0.002
+gesAI − ewmaE | 确认：K30@5,11.02,10.98,registered tables,-0.04,0.004
+c·ewmaE − ewmaE | 主：P30@5,-26.9,-26.78,registered tables,0.12,0.004
+c·ewmaE − ewmaE | 主：P30@5,11.06,11.07,registered tables,0.01,0.001
+c·ewmaE − ewmaE | 确认：P10@15,-22.26,-22.24,registered tables,0.02,0.001
+c·ewmaE − ewmaE | 确认：P10@15,9.0,9.05,registered tables,0.05,0.006
+c·ewmaE − ewmaE | 确认：K30@5,-17.1,-17.16,registered tables,-0.06,0.004
+c·ewmaE − ewmaE | 确认：K30@5,7.86,7.85,registered tables,-0.01,0.001
+harLog_bc − harLog | 主：P30@5,-19.89,-19.96,registered tables,-0.07,0.004
+harLog_bc − harLog | 主：P30@5,6.89,6.84,registered tables,-0.05,0.007
+harLog_bc − harLog | 确认：P10@15,-20.91,-21.09,registered tables,-0.18,0.009
+harLog_bc − harLog | 确认：P10@15,6.97,6.95,registered tables,-0.02,0.003
+harLog_bc − harLog | 确认：K30@5,-13.45,-13.37,registered tables,0.08,0.006
+harLog_bc − harLog | 确认：K30@5,8.64,8.63,registered tables,-0.01,0.001
+gesAI | 主：P30@5,-41.91,-41.84,registered tables,0.07,0.002
+gesAI | 主：P30@5,19.14,19.13,registered tables,-0.01,0.001
+gesAI | 主：P30@5,12.13,12.13,registered tables,0.0,0.0
+gesAI | 确认：P10@15,-46.95,-47.06,registered tables,-0.11,0.002
+gesAI | 确认：P10@15,16.67,16.65,registered tables,-0.02,0.001
+gesAI | 确认：P10@15,11.07,11.04,registered tables,-0.03,0.003
+gesAI | 确认：K30@5,-34.62,-35.26,registered tables,-0.64,0.018
+gesAI | 确认：K30@5,11.02,10.98,registered tables,-0.04,0.004
+gesAI | 确认：K30@5,7.78,7.75,registered tables,-0.03,0.004
+ewmaLE | 主：P30@5,-41.07,-41.07,registered tables,0.0,0.0
+ewmaLE | 主：P30@5,18.72,18.73,registered tables,0.01,0.001
+ewmaLE | 主：P30@5,12.98,13.0,registered tables,0.02,0.002
+ewmaLE | 确认：P10@15,-37.97,-37.93,registered tables,0.04,0.001
+ewmaLE | 确认：P10@15,17.02,17.1,registered tables,0.08,0.005
+ewmaLE | 确认：P10@15,12.62,12.68,registered tables,0.06,0.005
+ewmaLE | 确认：K30@5,-35.65,-35.88,registered tables,-0.23,0.006
+ewmaLE | 确认：K30@5,10.84,10.82,registered tables,-0.02,0.002
+ewmaLE | 确认：K30@5,8.15,8.12,registered tables,-0.03,0.004
+ewmaLE − ewmaE | 主：P10，15 分钟对 1 分钟,-15.51,-15.5,registered tables,0.01,0.001
+ewmaLE − ewmaE | 主：P10，15 分钟对 1 分钟,17.27,17.36,registered tables,0.09,0.005
+ewmaLE − ewmaE | 确认：P30，5 分钟对 1 分钟,-22.61,-22.47,registered tables,0.14,0.006
+ewmaLE − ewmaE | 确认：P30，5 分钟对 1 分钟,19.06,19.09,registered tables,0.03,0.002
+ewmaLE − ewmaE | 确认：K30，5 分钟对 1 分钟,-11.31,-11.35,registered tables,-0.04,0.004
+ewmaLE − ewmaE | 确认：K30，5 分钟对 1 分钟,11.08,11.07,registered tables,-0.01,0.001
+gesAI − ewmaE | 主：P10，15 分钟对 1 分钟,-14.6,-14.6,registered tables,0.0,0.0
+gesAI − ewmaE | 主：P10，15 分钟对 1 分钟,17.04,17.02,registered tables,-0.02,0.001
+gesAI − ewmaE | 确认：P30，5 分钟对 1 分钟,-20.96,-20.87,registered tables,0.09,0.004
+gesAI − ewmaE | 确认：P30，5 分钟对 1 分钟,19.97,19.96,registered tables,-0.01,0.001
+gesAI − ewmaE | 确认：K30，5 分钟对 1 分钟,-11.32,-11.33,registered tables,-0.01,0.001
+gesAI − ewmaE | 确认：K30，5 分钟对 1 分钟,11.46,11.43,registered tables,-0.03,0.003
+P10@1 | harLog_bc,6.54,6.52,registered tables,-0.02,0.003
+P10@1 | harLog_bc,6.23,6.22,registered tables,-0.01,0.002
+P10@1 | harLog_bc,6.19,6.17,registered tables,-0.02,0.003
+P10@1 | harLog_bc,7.62,7.64,registered tables,0.02,0.003
+P10@1 | harLog_bc,6.99,7.0,registered tables,0.01,0.001
+P10@2 | harLog_bc,8.35,8.33,registered tables,-0.02,0.002
+P10@2 | harLog_bc,7.76,7.74,registered tables,-0.02,0.003
+P10@2 | harLog_bc,7.93,7.92,registered tables,-0.01,0.001
+P10@2 | harLog_bc,10.4,10.44,registered tables,0.04,0.004
+P10@2 | harLog_bc,9.43,9.46,registered tables,0.03,0.003
+P10@3 | harLog_bc,10.59,10.6,registered tables,0.01,0.001
+P10@3 | harLog_bc,9.25,9.25,registered tables,0.0,0.0
+P10@3 | harLog_bc,8.75,8.74,registered tables,-0.01,0.001
+P10@3 | harLog_bc,12.18,12.28,registered tables,0.1,0.008
+P10@3 | harLog_bc,10.66,10.71,registered tables,0.05,0.005
+P10@5 | ewmaE,11.22,11.2,registered tables,-0.02,0.002
+P10@5 | ewmaE,10.25,10.22,registered tables,-0.03,0.003
+P10@5 | ewmaE,9.54,9.59,registered tables,0.05,0.005
+P10@5 | ewmaE,9.98,10.07,registered tables,0.09,0.009
+P10@5 | ewmaE,9.21,9.27,registered tables,0.06,0.007
+P10@10 | ewmaE,15.03,15.07,registered tables,0.04,0.003
+P10@10 | ewmaE,13.6,13.61,registered tables,0.01,0.001
+P10@10 | ewmaE,13.23,13.39,registered tables,0.16,0.012
+P10@10 | ewmaE,14.35,14.48,registered tables,0.13,0.009
+P10@10 | ewmaE,12.79,12.86,registered tables,0.07,0.005
+P10@15 | ewmaE,17.02,17.1,registered tables,0.08,0.005
+P10@15 | ewmaE,16.67,16.65,registered tables,-0.02,0.001
+P10@15 | ewmaE,13.96,14.04,registered tables,0.08,0.006
+P10@15 | ewmaE,16.36,16.48,registered tables,0.12,0.007
+P10@15 | ewmaE,14.91,14.97,registered tables,0.06,0.004
+P30@1 | harLog_bc,11.95,11.95,registered tables,0.0,0.0
+P30@1 | harLog_bc,10.8,10.79,registered tables,-0.01,0.001
+P30@1 | harLog_bc,8.48,8.48,registered tables,0.0,0.0
+P30@1 | harLog_bc,9.32,9.31,registered tables,-0.01,0.001
+P30@1 | harLog_bc,8.88,8.87,registered tables,-0.01,0.001
+P30@2 | ewmaE,13.03,13.01,registered tables,-0.02,0.002
+P30@2 | ewmaE,12.28,12.27,registered tables,-0.01,0.001
+P30@2 | ewmaE,10.59,10.56,registered tables,-0.03,0.003
+P30@2 | ewmaE,10.56,10.54,registered tables,-0.02,0.002
+P30@2 | ewmaE,10.25,10.25,registered tables,0.0,0.0
+P30@3 | ewmaE,16.43,16.42,registered tables,-0.01,0.001
+P30@3 | ewmaE,15.13,15.14,registered tables,0.01,0.001
+P30@3 | ewmaE,11.78,11.78,registered tables,0.0,0.0
+P30@3 | ewmaE,13.41,13.43,registered tables,0.02,0.001
+P30@3 | ewmaE,12.94,12.96,registered tables,0.02,0.002
+P30@5 | ewmaE,18.72,18.73,registered tables,0.01,0.001
+P30@5 | ewmaE,19.14,19.13,registered tables,-0.01,0.001
+P30@5 | ewmaE,13.2,13.2,registered tables,0.0,0.0
+P30@5 | ewmaE,15.75,15.79,registered tables,0.04,0.003
+P30@5 | ewmaE,15.3,15.34,registered tables,0.04,0.003
+K30@1 | harDRD_log,6.6,6.57,registered tables,-0.03,0.005
+K30@1 | harDRD_log,6.26,6.23,registered tables,-0.03,0.005
+K30@1 | harDRD_log,4.81,4.78,registered tables,-0.03,0.006
+K30@1 | harDRD_log,7.75,7.71,registered tables,-0.04,0.005
+K30@1 | harDRD_log,7.39,7.36,registered tables,-0.03,0.004
+K30@2 | harDRD_log,7.13,7.1,registered tables,-0.03,0.004
+K30@2 | harDRD_log,6.98,6.96,registered tables,-0.02,0.003
+K30@2 | harDRD_log,6.17,6.15,registered tables,-0.02,0.003
+K30@2 | harDRD_log,9.26,9.22,registered tables,-0.04,0.004
+K30@2 | harDRD_log,8.84,8.79,registered tables,-0.05,0.006
+K30@3 | harDRD_log,8.68,8.66,registered tables,-0.02,0.002
+K30@3 | harDRD_log,8.21,8.19,registered tables,-0.02,0.002
+K30@3 | harDRD_log,6.8,6.81,registered tables,0.01,0.001
+K30@3 | harDRD_log,10.9,10.83,registered tables,-0.07,0.006
+K30@3 | harDRD_log,10.32,10.26,registered tables,-0.06,0.006
+K30@5 | harDRD_log,10.64,10.63,registered tables,-0.01,0.001
+K30@5 | harDRD_log,10.88,10.86,registered tables,-0.02,0.002
+K30@5 | harDRD_log,9.43,9.42,registered tables,-0.01,0.001
+K30@5 | harDRD_log,13.14,13.05,registered tables,-0.09,0.007
+K30@5 | harDRD_log,12.25,12.18,registered tables,-0.07,0.006
+calDet − ewmaE | 主：P10@5,-3.91,-3.9,registered tables,0.01,0.003
+calDet − ewmaE | 确认：P30@5,-3.09,-3.09,registered tables,0.0,0.0
+calDet − calE | 主：P10@5,-2.71,-2.7,registered tables,0.01,0.004
+calDet − calE | 确认：P30@5,-0.3,-0.29,registered tables,0.01,0.033
+calDet − calAI | 主：P10@5,3.19,3.17,registered tables,-0.02,0.006
+calDet − calAI | 确认：P30@5,3.07,3.06,registered tables,-0.01,0.003
+ewmaLE-ewmaE le2 | P10@1,-5.664,-5.67,24 reported pairs x 14 cells,-0.006,0.001
+ewmaLE-ewmaE qlike | P10@1,5.48,5.465,24 reported pairs x 14 cells,-0.015,0.003
+gesAI-ewmaE airm2 | P10@1,-6.088,-6.091,24 reported pairs x 14 cells,-0.003,0.001
+gesAI-ewmaE qlike | P10@1,5.178,5.165,24 reported pairs x 14 cells,-0.013,0.002
+ewmaE_c-ewmaE airm2 | P10@1,-6.998,-6.988,24 reported pairs x 14 cells,0.01,0.001
+ewmaE_c-ewmaE qlike | P10@1,4.939,4.93,24 reported pairs x 14 cells,-0.01,0.002
+harLog_bc-harLog qlike | P10@1,-7.624,-7.643,24 reported pairs x 14 cells,-0.019,0.002
+harLog_bc-harLog le2 | P10@1,3.185,3.169,24 reported pairs x 14 cells,-0.017,0.005
+gesAI_c-ewmaE qlike | P10@1,4.031,4.02,24 reported pairs x 14 cells,-0.011,0.003
+ewmaLE_c-ewmaE qlike | P10@1,4.371,4.358,24 reported pairs x 14 cells,-0.014,0.003
+harLog-ewmaE qlike | P10@1,4.411,4.469,24 reported pairs x 14 cells,0.058,0.013
+harLog-harE_sh qlike | P10@1,4.157,4.151,24 reported pairs x 14 cells,-0.006,0.002
+harAI-harE_sh qlike | P10@1,3.905,3.898,24 reported pairs x 14 cells,-0.007,0.002
+gesBW-ewmaE qlike | P10@1,5.015,5.001,24 reported pairs x 14 cells,-0.013,0.003
+calDet-ewmaE qlike | P10@1,-3.464,-3.437,24 reported pairs x 14 cells,0.027,0.008
+calE-ewmaE qlike | P10@1,-2.283,-2.278,24 reported pairs x 14 cells,0.005,0.002
+calAI-ewmaE qlike | P10@1,-5.822,-5.806,24 reported pairs x 14 cells,0.016,0.003
+calTr-ewmaE qlike | P10@1,-0.45,-0.408,24 reported pairs x 14 cells,0.043,0.095
+calDet-calE qlike | P10@1,-2.224,-2.166,24 reported pairs x 14 cells,0.058,0.026
+calDet-calAI qlike | P10@1,2.354,2.382,24 reported pairs x 14 cells,0.028,0.012
+calAI-calE qlike | P10@1,-4.469,-4.471,24 reported pairs x 14 cells,-0.002,0.0
+harDRD_log-ewmaE qlike | P10@1,1.116,1.155,24 reported pairs x 14 cells,0.039,0.035
+harLog_bv-harLog qlike | P10@1,-6.454,-6.436,24 reported pairs x 14 cells,0.018,0.003
+harLog_c-harLog qlike | P10@1,-11.948,-11.981,24 reported pairs x 14 cells,-0.033,0.003
+ewmaLE-ewmaE le2 | P10@2,-6.449,-6.458,24 reported pairs x 14 cells,-0.008,0.001
+ewmaLE-ewmaE qlike | P10@2,6.955,6.949,24 reported pairs x 14 cells,-0.006,0.001
+gesAI-ewmaE airm2 | P10@2,-6.391,-6.389,24 reported pairs x 14 cells,0.002,0.0
+gesAI-ewmaE qlike | P10@2,6.48,6.48,24 reported pairs x 14 cells,0.0,0.0
+ewmaE_c-ewmaE airm2 | P10@2,-9.669,-9.684,24 reported pairs x 14 cells,-0.014,0.001
+ewmaE_c-ewmaE qlike | P10@2,5.501,5.502,24 reported pairs x 14 cells,0.001,0.0
+harLog_bc-harLog qlike | P10@2,-10.405,-10.437,24 reported pairs x 14 cells,-0.033,0.003
+harLog_bc-harLog le2 | P10@2,3.817,3.806,24 reported pairs x 14 cells,-0.011,0.003
+gesAI_c-ewmaE qlike | P10@2,4.946,4.947,24 reported pairs x 14 cells,0.002,0.0
+ewmaLE_c-ewmaE qlike | P10@2,5.519,5.515,24 reported pairs x 14 cells,-0.004,0.001
+harLog-ewmaE qlike | P10@2,6.581,6.649,24 reported pairs x 14 cells,0.068,0.01
+harLog-harE_sh qlike | P10@2,7.004,7.015,24 reported pairs x 14 cells,0.011,0.002
+harAI-harE_sh qlike | P10@2,6.525,6.538,24 reported pairs x 14 cells,0.012,0.002
+gesBW-ewmaE qlike | P10@2,6.99,6.989,24 reported pairs x 14 cells,-0.001,0.0
+calDet-ewmaE qlike | P10@2,-3.536,-3.531,24 reported pairs x 14 cells,0.006,0.002
+calE-ewmaE qlike | P10@2,-1.845,-1.852,24 reported pairs x 14 cells,-0.006,0.003
+calAI-ewmaE qlike | P10@2,-5.821,-5.798,24 reported pairs x 14 cells,0.023,0.004
+calTr-ewmaE qlike | P10@2,-0.794,-0.786,24 reported pairs x 14 cells,0.008,0.01
+calDet-calE qlike | P10@2,-2.947,-2.915,24 reported pairs x 14 cells,0.032,0.011
+calDet-calAI qlike | P10@2,4.064,4.042,24 reported pairs x 14 cells,-0.022,0.005
+calAI-calE qlike | P10@2,-5.507,-5.473,24 reported pairs x 14 cells,0.034,0.006
+harDRD_log-ewmaE qlike | P10@2,1.054,1.11,24 reported pairs x 14 cells,0.056,0.053
+harLog_bv-harLog qlike | P10@2,-10.379,-10.387,24 reported pairs x 14 cells,-0.008,0.001
+harLog_c-harLog qlike | P10@2,-14.174,-14.218,24 reported pairs x 14 cells,-0.044,0.003
+ewmaLE-ewmaE le2 | P10@3,-8.132,-8.131,24 reported pairs x 14 cells,0.0,0.0
+ewmaLE-ewmaE qlike | P10@3,9.833,9.855,24 reported pairs x 14 cells,0.022,0.002
+gesAI-ewmaE airm2 | P10@3,-8.118,-8.123,24 reported pairs x 14 cells,-0.006,0.001
+gesAI-ewmaE qlike | P10@3,8.66,8.674,24 reported pairs x 14 cells,0.013,0.002
+ewmaE_c-ewmaE airm2 | P10@3,-11.745,-11.72,24 reported pairs x 14 cells,0.025,0.002
+ewmaE_c-ewmaE qlike | P10@3,5.776,5.786,24 reported pairs x 14 cells,0.01,0.002
+harLog_bc-harLog qlike | P10@3,-12.181,-12.281,24 reported pairs x 14 cells,-0.099,0.008
+harLog_bc-harLog le2 | P10@3,4.257,4.229,24 reported pairs x 14 cells,-0.028,0.006
+gesAI_c-ewmaE qlike | P10@3,6.58,6.588,24 reported pairs x 14 cells,0.008,0.001
+ewmaLE_c-ewmaE qlike | P10@3,7.957,7.973,24 reported pairs x 14 cells,0.016,0.002
+harLog-ewmaE qlike | P10@3,8.496,8.619,24 reported pairs x 14 cells,0.123,0.014
+harLog-harE_sh qlike | P10@3,8.569,8.611,24 reported pairs x 14 cells,0.042,0.005
+harAI-harE_sh qlike | P10@3,7.729,7.754,24 reported pairs x 14 cells,0.025,0.003
+gesBW-ewmaE qlike | P10@3,9.235,9.268,24 reported pairs x 14 cells,0.034,0.004
+calDet-ewmaE qlike | P10@3,-3.42,-3.412,24 reported pairs x 14 cells,0.007,0.002
+calE-ewmaE qlike | P10@3,-1.866,-1.869,24 reported pairs x 14 cells,-0.003,0.002
+calAI-ewmaE qlike | P10@3,-5.565,-5.56,24 reported pairs x 14 cells,0.004,0.001
+calTr-ewmaE qlike | P10@3,-1.924,-1.895,24 reported pairs x 14 cells,0.029,0.015
+calDet-calE qlike | P10@3,-2.944,-2.924,24 reported pairs x 14 cells,0.02,0.007
+calDet-calAI qlike | P10@3,5.101,5.11,24 reported pairs x 14 cells,0.009,0.002
+calAI-calE qlike | P10@3,-6.383,-6.392,24 reported pairs x 14 cells,-0.009,0.001
+harDRD_log-ewmaE qlike | P10@3,0.191,0.228,24 reported pairs x 14 cells,0.037,0.195
+harLog_bv-harLog qlike | P10@3,-12.03,-12.086,24 reported pairs x 14 cells,-0.056,0.005
+harLog_c-harLog qlike | P10@3,-15.096,-15.211,24 reported pairs x 14 cells,-0.115,0.008
+ewmaLE-ewmaE le2 | P10@5,-9.18,-9.153,24 reported pairs x 14 cells,0.027,0.003
+ewmaLE-ewmaE qlike | P10@5,11.217,11.202,24 reported pairs x 14 cells,-0.015,0.001
+gesAI-ewmaE airm2 | P10@5,-9.038,-9.02,24 reported pairs x 14 cells,0.017,0.002
+gesAI-ewmaE qlike | P10@5,10.246,10.221,24 reported pairs x 14 cells,-0.025,0.002
+ewmaE_c-ewmaE airm2 | P10@5,-14.093,-14.049,24 reported pairs x 14 cells,0.045,0.003
+ewmaE_c-ewmaE qlike | P10@5,6.263,6.294,24 reported pairs x 14 cells,0.031,0.005
+harLog_bc-harLog qlike | P10@5,-13.705,-13.808,24 reported pairs x 14 cells,-0.103,0.008
+harLog_bc-harLog le2 | P10@5,4.843,4.81,24 reported pairs x 14 cells,-0.033,0.007
+gesAI_c-ewmaE qlike | P10@5,7.578,7.548,24 reported pairs x 14 cells,-0.031,0.004
+ewmaLE_c-ewmaE qlike | P10@5,8.815,8.793,24 reported pairs x 14 cells,-0.022,0.002
+harLog-ewmaE qlike | P10@5,9.978,10.071,24 reported pairs x 14 cells,0.093,0.009
+harLog-harE_sh qlike | P10@5,9.835,9.872,24 reported pairs x 14 cells,0.037,0.004
+harAI-harE_sh qlike | P10@5,8.946,8.962,24 reported pairs x 14 cells,0.017,0.002
+gesBW-ewmaE qlike | P10@5,9.539,9.594,24 reported pairs x 14 cells,0.054,0.006
+calDet-ewmaE qlike | P10@5,-3.912,-3.899,24 reported pairs x 14 cells,0.013,0.003
+calE-ewmaE qlike | P10@5,-2.484,-2.481,24 reported pairs x 14 cells,0.003,0.001
+calAI-ewmaE qlike | P10@5,-5.595,-5.567,24 reported pairs x 14 cells,0.028,0.005
+calTr-ewmaE qlike | P10@5,-1.719,-1.694,24 reported pairs x 14 cells,0.025,0.014
+calDet-calE qlike | P10@5,-2.71,-2.697,24 reported pairs x 14 cells,0.012,0.005
+calDet-calAI qlike | P10@5,3.186,3.171,24 reported pairs x 14 cells,-0.014,0.004
+calAI-calE qlike | P10@5,-3.671,-3.654,24 reported pairs x 14 cells,0.017,0.005
+harDRD_log-ewmaE qlike | P10@5,0.412,0.429,24 reported pairs x 14 cells,0.016,0.04
+harLog_bv-harLog qlike | P10@5,-11.678,-11.701,24 reported pairs x 14 cells,-0.022,0.002
+harLog_c-harLog qlike | P10@5,-15.681,-15.784,24 reported pairs x 14 cells,-0.103,0.007
+ewmaLE-ewmaE le2 | P10@10,-12.661,-12.661,24 reported pairs x 14 cells,-0.0,0.0
+ewmaLE-ewmaE qlike | P10@10,15.034,15.073,24 reported pairs x 14 cells,0.038,0.003
+gesAI-ewmaE airm2 | P10@10,-11.946,-11.944,24 reported pairs x 14 cells,0.002,0.0
+gesAI-ewmaE qlike | P10@10,13.597,13.605,24 reported pairs x 14 cells,0.008,0.001
+ewmaE_c-ewmaE airm2 | P10@10,-19.88,-19.872,24 reported pairs x 14 cells,0.008,0.0
+ewmaE_c-ewmaE qlike | P10@10,7.816,7.896,24 reported pairs x 14 cells,0.08,0.01
+harLog_bc-harLog qlike | P10@10,-18.497,-18.69,24 reported pairs x 14 cells,-0.193,0.01
+harLog_bc-harLog le2 | P10@10,5.422,5.399,24 reported pairs x 14 cells,-0.023,0.004
+gesAI_c-ewmaE qlike | P10@10,9.578,9.562,24 reported pairs x 14 cells,-0.016,0.002
+ewmaLE_c-ewmaE qlike | P10@10,11.593,11.607,24 reported pairs x 14 cells,0.014,0.001
+harLog-ewmaE qlike | P10@10,14.35,14.48,24 reported pairs x 14 cells,0.13,0.009
+harLog-harE_sh qlike | P10@10,14.128,14.222,24 reported pairs x 14 cells,0.094,0.007
+harAI-harE_sh qlike | P10@10,12.561,12.61,24 reported pairs x 14 cells,0.049,0.004
+gesBW-ewmaE qlike | P10@10,13.23,13.386,24 reported pairs x 14 cells,0.156,0.012
+calDet-ewmaE qlike | P10@10,-2.588,-2.562,24 reported pairs x 14 cells,0.026,0.01
+calE-ewmaE qlike | P10@10,-2.152,-2.127,24 reported pairs x 14 cells,0.025,0.011
+calAI-ewmaE qlike | P10@10,-4.717,-4.741,24 reported pairs x 14 cells,-0.024,0.005
+calTr-ewmaE qlike | P10@10,-0.975,-0.988,24 reported pairs x 14 cells,-0.013,0.013
+calDet-calE qlike | P10@10,-0.848,-0.848,24 reported pairs x 14 cells,0.001,0.001
+calDet-calAI qlike | P10@10,3.45,3.49,24 reported pairs x 14 cells,0.04,0.012
+calAI-calE qlike | P10@10,-3.569,-3.625,24 reported pairs x 14 cells,-0.056,0.016
+harDRD_log-ewmaE qlike | P10@10,0.979,0.96,24 reported pairs x 14 cells,-0.019,0.019
+harLog_bv-harLog qlike | P10@10,-14.336,-14.38,24 reported pairs x 14 cells,-0.044,0.003
+harLog_c-harLog qlike | P10@10,-18.691,-18.848,24 reported pairs x 14 cells,-0.156,0.008
+ewmaLE-ewmaE le2 | P10@15,-15.235,-15.224,24 reported pairs x 14 cells,0.011,0.001
+ewmaLE-ewmaE qlike | P10@15,17.02,17.1,24 reported pairs x 14 cells,0.081,0.005
+gesAI-ewmaE airm2 | P10@15,-14.338,-14.344,24 reported pairs x 14 cells,-0.007,0.0
+gesAI-ewmaE qlike | P10@15,16.667,16.647,24 reported pairs x 14 cells,-0.02,0.001
+ewmaE_c-ewmaE airm2 | P10@15,-22.259,-22.235,24 reported pairs x 14 cells,0.024,0.001
+ewmaE_c-ewmaE qlike | P10@15,8.997,9.048,24 reported pairs x 14 cells,0.051,0.006
+harLog_bc-harLog qlike | P10@15,-20.908,-21.087,24 reported pairs x 14 cells,-0.178,0.009
+harLog_bc-harLog le2 | P10@15,6.975,6.952,24 reported pairs x 14 cells,-0.022,0.003
+gesAI_c-ewmaE qlike | P10@15,11.074,11.036,24 reported pairs x 14 cells,-0.037,0.003
+ewmaLE_c-ewmaE qlike | P10@15,12.623,12.681,24 reported pairs x 14 cells,0.058,0.005
+harLog-ewmaE qlike | P10@15,16.365,16.479,24 reported pairs x 14 cells,0.114,0.007
+harLog-harE_sh qlike | P10@15,16.649,16.75,24 reported pairs x 14 cells,0.101,0.006
+harAI-harE_sh qlike | P10@15,15.24,15.29,24 reported pairs x 14 cells,0.05,0.003
+gesBW-ewmaE qlike | P10@15,13.958,14.04,24 reported pairs x 14 cells,0.082,0.006
+calDet-ewmaE qlike | P10@15,-2.472,-2.467,24 reported pairs x 14 cells,0.005,0.002
+calE-ewmaE qlike | P10@15,-1.981,-1.967,24 reported pairs x 14 cells,0.013,0.007
+calAI-ewmaE qlike | P10@15,-4.079,-4.116,24 reported pairs x 14 cells,-0.038,0.009
+calTr-ewmaE qlike | P10@15,-0.921,-0.91,24 reported pairs x 14 cells,0.011,0.012
+calDet-calE qlike | P10@15,-0.538,-0.555,24 reported pairs x 14 cells,-0.018,0.033
+calDet-calAI qlike | P10@15,2.53,2.577,24 reported pairs x 14 cells,0.047,0.018
+calAI-calE qlike | P10@15,-3.111,-3.155,24 reported pairs x 14 cells,-0.044,0.014
+harDRD_log-ewmaE qlike | P10@15,1.657,1.611,24 reported pairs x 14 cells,-0.045,0.027
+harLog_bv-harLog qlike | P10@15,-16.493,-16.569,24 reported pairs x 14 cells,-0.076,0.005
+harLog_c-harLog qlike | P10@15,-19.739,-19.867,24 reported pairs x 14 cells,-0.128,0.007
+ewmaLE-ewmaE le2 | P30@1,-7.588,-7.572,24 reported pairs x 14 cells,0.016,0.002
+ewmaLE-ewmaE qlike | P30@1,9.871,9.833,24 reported pairs x 14 cells,-0.037,0.004
+gesAI-ewmaE airm2 | P30@1,-7.431,-7.405,24 reported pairs x 14 cells,0.026,0.004
+gesAI-ewmaE qlike | P30@1,8.799,8.766,24 reported pairs x 14 cells,-0.033,0.004
+ewmaE_c-ewmaE airm2 | P30@1,-9.869,-9.84,24 reported pairs x 14 cells,0.03,0.003
+ewmaE_c-ewmaE qlike | P30@1,5.376,5.363,24 reported pairs x 14 cells,-0.013,0.002
+harLog_bc-harLog qlike | P30@1,-9.324,-9.305,24 reported pairs x 14 cells,0.018,0.002
+harLog_bc-harLog le2 | P30@1,4.951,4.93,24 reported pairs x 14 cells,-0.021,0.004
+gesAI_c-ewmaE qlike | P30@1,5.61,5.581,24 reported pairs x 14 cells,-0.028,0.005
+ewmaLE_c-ewmaE qlike | P30@1,6.65,6.615,24 reported pairs x 14 cells,-0.035,0.005
+harLog-ewmaE qlike | P30@1,7.537,7.535,24 reported pairs x 14 cells,-0.002,0.0
+harLog-harE_sh qlike | P30@1,5.488,5.467,24 reported pairs x 14 cells,-0.021,0.004
+harAI-harE_sh qlike | P30@1,5.324,5.308,24 reported pairs x 14 cells,-0.016,0.003
+gesBW-ewmaE qlike | P30@1,6.968,6.95,24 reported pairs x 14 cells,-0.018,0.003
+calDet-ewmaE qlike | P30@1,-3.66,-3.66,24 reported pairs x 14 cells,0.0,0.0
+calE-ewmaE qlike | P30@1,-3.201,-3.205,24 reported pairs x 14 cells,-0.004,0.001
+calAI-ewmaE qlike | P30@1,-4.772,-4.756,24 reported pairs x 14 cells,0.016,0.003
+calTr-ewmaE qlike | P30@1,-1.79,-1.781,24 reported pairs x 14 cells,0.009,0.005
+calDet-calE qlike | P30@1,-1.31,-1.313,24 reported pairs x 14 cells,-0.003,0.002
+calDet-calAI qlike | P30@1,2.89,2.88,24 reported pairs x 14 cells,-0.009,0.003
+calAI-calE qlike | P30@1,-2.994,-2.986,24 reported pairs x 14 cells,0.008,0.003
+harDRD_log-ewmaE qlike | P30@1,2.892,2.914,24 reported pairs x 14 cells,0.023,0.008
+harLog_bv-harLog qlike | P30@1,-9.083,-9.056,24 reported pairs x 14 cells,0.027,0.003
+harLog_c-harLog qlike | P30@1,-13.87,-13.842,24 reported pairs x 14 cells,0.028,0.002
+ewmaLE-ewmaE le2 | P30@2,-11.425,-11.431,24 reported pairs x 14 cells,-0.005,0.0
+ewmaLE-ewmaE qlike | P30@2,13.033,13.011,24 reported pairs x 14 cells,-0.022,0.002
+gesAI-ewmaE airm2 | P30@2,-11.085,-11.073,24 reported pairs x 14 cells,0.011,0.001
+gesAI-ewmaE qlike | P30@2,12.281,12.272,24 reported pairs x 14 cells,-0.008,0.001
+ewmaE_c-ewmaE airm2 | P30@2,-16.306,-16.289,24 reported pairs x 14 cells,0.017,0.001
+ewmaE_c-ewmaE qlike | P30@2,7.958,7.94,24 reported pairs x 14 cells,-0.018,0.002
+harLog_bc-harLog qlike | P30@2,-13.644,-13.615,24 reported pairs x 14 cells,0.029,0.002
+harLog_bc-harLog le2 | P30@2,5.711,5.693,24 reported pairs x 14 cells,-0.018,0.003
+gesAI_c-ewmaE qlike | P30@2,8.048,8.042,24 reported pairs x 14 cells,-0.006,0.001
+ewmaLE_c-ewmaE qlike | P30@2,9.286,9.263,24 reported pairs x 14 cells,-0.022,0.002
+harLog-ewmaE qlike | P30@2,10.561,10.539,24 reported pairs x 14 cells,-0.022,0.002
+harLog-harE_sh qlike | P30@2,12.902,12.873,24 reported pairs x 14 cells,-0.029,0.002
+harAI-harE_sh qlike | P30@2,12.058,12.044,24 reported pairs x 14 cells,-0.015,0.001
+gesBW-ewmaE qlike | P30@2,10.592,10.557,24 reported pairs x 14 cells,-0.035,0.003
+calDet-ewmaE qlike | P30@2,-4.081,-4.079,24 reported pairs x 14 cells,0.002,0.001
+calE-ewmaE qlike | P30@2,-3.326,-3.326,24 reported pairs x 14 cells,0.0,0.0
+calAI-ewmaE qlike | P30@2,-6.571,-6.54,24 reported pairs x 14 cells,0.031,0.005
+calTr-ewmaE qlike | P30@2,-1.972,-1.961,24 reported pairs x 14 cells,0.012,0.006
+calDet-calE qlike | P30@2,-1.907,-1.914,24 reported pairs x 14 cells,-0.007,0.003
+calDet-calAI qlike | P30@2,5.479,5.463,24 reported pairs x 14 cells,-0.016,0.003
+calAI-calE qlike | P30@2,-5.905,-5.899,24 reported pairs x 14 cells,0.006,0.001
+harDRD_log-ewmaE qlike | P30@2,2.631,2.661,24 reported pairs x 14 cells,0.03,0.011
+harLog_bv-harLog qlike | P30@2,-11.501,-11.485,24 reported pairs x 14 cells,0.016,0.001
+harLog_c-harLog qlike | P30@2,-16.494,-16.455,24 reported pairs x 14 cells,0.038,0.002
+ewmaLE-ewmaE le2 | P30@3,-12.911,-12.867,24 reported pairs x 14 cells,0.043,0.003
+ewmaLE-ewmaE qlike | P30@3,16.43,16.421,24 reported pairs x 14 cells,-0.009,0.001
+gesAI-ewmaE airm2 | P30@3,-12.315,-12.277,24 reported pairs x 14 cells,0.037,0.003
+gesAI-ewmaE qlike | P30@3,15.132,15.137,24 reported pairs x 14 cells,0.005,0.0
+ewmaE_c-ewmaE airm2 | P30@3,-18.063,-18.002,24 reported pairs x 14 cells,0.062,0.003
+ewmaE_c-ewmaE qlike | P30@3,8.246,8.256,24 reported pairs x 14 cells,0.01,0.001
+harLog_bc-harLog qlike | P30@3,-17.33,-17.356,24 reported pairs x 14 cells,-0.026,0.002
+harLog_bc-harLog le2 | P30@3,6.215,6.18,24 reported pairs x 14 cells,-0.036,0.006
+gesAI_c-ewmaE qlike | P30@3,9.618,9.626,24 reported pairs x 14 cells,0.008,0.001
+ewmaLE_c-ewmaE qlike | P30@3,11.814,11.808,24 reported pairs x 14 cells,-0.006,0.001
+harLog-ewmaE qlike | P30@3,13.415,13.428,24 reported pairs x 14 cells,0.013,0.001
+harLog-harE_sh qlike | P30@3,15.872,15.876,24 reported pairs x 14 cells,0.003,0.0
+harAI-harE_sh qlike | P30@3,14.705,14.725,24 reported pairs x 14 cells,0.02,0.001
+gesBW-ewmaE qlike | P30@3,11.781,11.78,24 reported pairs x 14 cells,-0.001,0.0
+calDet-ewmaE qlike | P30@3,-3.305,-3.305,24 reported pairs x 14 cells,-0.001,0.0
+calE-ewmaE qlike | P30@3,-3.077,-3.083,24 reported pairs x 14 cells,-0.006,0.002
+calAI-ewmaE qlike | P30@3,-6.267,-6.261,24 reported pairs x 14 cells,0.006,0.001
+calTr-ewmaE qlike | P30@3,-1.846,-1.855,24 reported pairs x 14 cells,-0.009,0.005
+calDet-calE qlike | P30@3,-0.589,-0.574,24 reported pairs x 14 cells,0.016,0.026
+calDet-calAI qlike | P30@3,5.308,5.317,24 reported pairs x 14 cells,0.008,0.002
+calAI-calE qlike | P30@3,-5.183,-5.189,24 reported pairs x 14 cells,-0.006,0.001
+harDRD_log-ewmaE qlike | P30@3,2.635,2.6,24 reported pairs x 14 cells,-0.035,0.013
+harLog_bv-harLog qlike | P30@3,-13.109,-13.126,24 reported pairs x 14 cells,-0.017,0.001
+harLog_c-harLog qlike | P30@3,-18.746,-18.76,24 reported pairs x 14 cells,-0.014,0.001
+ewmaLE-ewmaE le2 | P30@5,-19.864,-19.761,24 reported pairs x 14 cells,0.103,0.005
+ewmaLE-ewmaE qlike | P30@5,18.718,18.734,24 reported pairs x 14 cells,0.016,0.001
+gesAI-ewmaE airm2 | P30@5,-18.422,-18.347,24 reported pairs x 14 cells,0.075,0.004
+gesAI-ewmaE qlike | P30@5,19.144,19.129,24 reported pairs x 14 cells,-0.015,0.001
+ewmaE_c-ewmaE airm2 | P30@5,-26.9,-26.782,24 reported pairs x 14 cells,0.118,0.004
+ewmaE_c-ewmaE qlike | P30@5,11.055,11.067,24 reported pairs x 14 cells,0.012,0.001
+harLog_bc-harLog qlike | P30@5,-19.89,-19.96,24 reported pairs x 14 cells,-0.07,0.004
+harLog_bc-harLog le2 | P30@5,6.892,6.844,24 reported pairs x 14 cells,-0.048,0.007
+gesAI_c-ewmaE qlike | P30@5,12.132,12.126,24 reported pairs x 14 cells,-0.006,0.0
+ewmaLE_c-ewmaE qlike | P30@5,12.98,12.997,24 reported pairs x 14 cells,0.016,0.001
+harLog-ewmaE qlike | P30@5,15.752,15.788,24 reported pairs x 14 cells,0.035,0.002
+harLog-harE_sh qlike | P30@5,18.346,18.369,24 reported pairs x 14 cells,0.024,0.001
+harAI-harE_sh qlike | P30@5,17.267,17.309,24 reported pairs x 14 cells,0.042,0.002
+gesBW-ewmaE qlike | P30@5,13.198,13.198,24 reported pairs x 14 cells,-0.0,0.0
+calDet-ewmaE qlike | P30@5,-3.087,-3.089,24 reported pairs x 14 cells,-0.003,0.001
+calE-ewmaE qlike | P30@5,-3.133,-3.139,24 reported pairs x 14 cells,-0.006,0.002
+calAI-ewmaE qlike | P30@5,-4.059,-4.054,24 reported pairs x 14 cells,0.006,0.001
+calTr-ewmaE qlike | P30@5,-1.857,-1.854,24 reported pairs x 14 cells,0.004,0.002
+calDet-calE qlike | P30@5,-0.3,-0.292,24 reported pairs x 14 cells,0.008,0.027
+calDet-calAI qlike | P30@5,3.069,3.062,24 reported pairs x 14 cells,-0.006,0.002
+calAI-calE qlike | P30@5,-2.854,-2.85,24 reported pairs x 14 cells,0.004,0.001
+harDRD_log-ewmaE qlike | P30@5,2.912,2.872,24 reported pairs x 14 cells,-0.04,0.014
+harLog_bv-harLog qlike | P30@5,-15.291,-15.324,24 reported pairs x 14 cells,-0.033,0.002
+harLog_c-harLog qlike | P30@5,-19.581,-19.619,24 reported pairs x 14 cells,-0.038,0.002
+ewmaLE-ewmaE le2 | K30@1,-4.906,-4.938,24 reported pairs x 14 cells,-0.032,0.007
+ewmaLE-ewmaE qlike | K30@1,6.301,6.257,24 reported pairs x 14 cells,-0.044,0.007
+gesAI-ewmaE airm2 | K30@1,-5.217,-5.239,24 reported pairs x 14 cells,-0.022,0.004
+gesAI-ewmaE qlike | K30@1,5.875,5.836,24 reported pairs x 14 cells,-0.039,0.007
+ewmaE_c-ewmaE airm2 | K30@1,-9.078,-9.158,24 reported pairs x 14 cells,-0.08,0.009
+ewmaE_c-ewmaE qlike | K30@1,5.003,4.985,24 reported pairs x 14 cells,-0.018,0.004
+harLog_bc-harLog qlike | K30@1,-7.115,-7.073,24 reported pairs x 14 cells,0.042,0.006
+harLog_bc-harLog le2 | K30@1,4.281,4.285,24 reported pairs x 14 cells,0.004,0.001
+gesAI_c-ewmaE qlike | K30@1,4.702,4.669,24 reported pairs x 14 cells,-0.033,0.007
+ewmaLE_c-ewmaE qlike | K30@1,5.199,5.158,24 reported pairs x 14 cells,-0.04,0.008
+harLog-ewmaE qlike | K30@1,6.702,6.685,24 reported pairs x 14 cells,-0.017,0.003
+harLog-harE_sh qlike | K30@1,6.938,6.892,24 reported pairs x 14 cells,-0.046,0.007
+harAI-harE_sh qlike | K30@1,6.591,6.551,24 reported pairs x 14 cells,-0.039,0.006
+gesBW-ewmaE qlike | K30@1,4.184,4.145,24 reported pairs x 14 cells,-0.039,0.009
+calDet-ewmaE qlike | K30@1,-2.821,-2.799,24 reported pairs x 14 cells,0.022,0.008
+calE-ewmaE qlike | K30@1,-1.969,-1.95,24 reported pairs x 14 cells,0.019,0.01
+calAI-ewmaE qlike | K30@1,-2.912,-2.895,24 reported pairs x 14 cells,0.017,0.006
+calTr-ewmaE qlike | K30@1,-3.192,-3.164,24 reported pairs x 14 cells,0.028,0.009
+calDet-calE qlike | K30@1,-1.788,-1.773,24 reported pairs x 14 cells,0.015,0.008
+calDet-calAI qlike | K30@1,0.934,0.937,24 reported pairs x 14 cells,0.003,0.003
+calAI-calE qlike | K30@1,-2.251,-2.236,24 reported pairs x 14 cells,0.015,0.006
+harDRD_log-ewmaE qlike | K30@1,-4.69,-4.697,24 reported pairs x 14 cells,-0.007,0.001
+harLog_bv-harLog qlike | K30@1,-9.272,-9.214,24 reported pairs x 14 cells,0.058,0.006
+harLog_c-harLog qlike | K30@1,-10.63,-10.572,24 reported pairs x 14 cells,0.059,0.006
+ewmaLE-ewmaE le2 | K30@2,-6.39,-6.428,24 reported pairs x 14 cells,-0.038,0.006
+ewmaLE-ewmaE qlike | K30@2,7.103,7.068,24 reported pairs x 14 cells,-0.035,0.005
+gesAI-ewmaE airm2 | K30@2,-6.77,-6.797,24 reported pairs x 14 cells,-0.027,0.004
+gesAI-ewmaE qlike | K30@2,6.865,6.825,24 reported pairs x 14 cells,-0.04,0.006
+ewmaE_c-ewmaE airm2 | K30@2,-11.044,-11.126,24 reported pairs x 14 cells,-0.082,0.007
+ewmaE_c-ewmaE qlike | K30@2,5.005,4.982,24 reported pairs x 14 cells,-0.022,0.004
+harLog_bc-harLog qlike | K30@2,-9.043,-8.989,24 reported pairs x 14 cells,0.054,0.006
+harLog_bc-harLog le2 | K30@2,5.785,5.79,24 reported pairs x 14 cells,0.005,0.001
+gesAI_c-ewmaE qlike | K30@2,5.175,5.138,24 reported pairs x 14 cells,-0.037,0.007
+ewmaLE_c-ewmaE qlike | K30@2,5.603,5.567,24 reported pairs x 14 cells,-0.036,0.006
+harLog-ewmaE qlike | K30@2,8.949,8.904,24 reported pairs x 14 cells,-0.045,0.005
+harLog-harE_sh qlike | K30@2,8.705,8.652,24 reported pairs x 14 cells,-0.054,0.006
+harAI-harE_sh qlike | K30@2,8.293,8.243,24 reported pairs x 14 cells,-0.05,0.006
+gesBW-ewmaE qlike | K30@2,6.245,6.204,24 reported pairs x 14 cells,-0.04,0.006
+calDet-ewmaE qlike | K30@2,-2.799,-2.772,24 reported pairs x 14 cells,0.027,0.009
+calE-ewmaE qlike | K30@2,-2.356,-2.334,24 reported pairs x 14 cells,0.022,0.009
+calAI-ewmaE qlike | K30@2,-2.803,-2.776,24 reported pairs x 14 cells,0.027,0.01
+calTr-ewmaE qlike | K30@2,-2.905,-2.874,24 reported pairs x 14 cells,0.031,0.011
+calDet-calE qlike | K30@2,-1.099,-1.09,24 reported pairs x 14 cells,0.009,0.008
+calDet-calAI qlike | K30@2,0.683,0.638,24 reported pairs x 14 cells,-0.045,0.066
+calAI-calE qlike | K30@2,-1.31,-1.26,24 reported pairs x 14 cells,0.051,0.039
+harDRD_log-ewmaE qlike | K30@2,-4.14,-4.135,24 reported pairs x 14 cells,0.005,0.001
+harLog_bv-harLog qlike | K30@2,-10.899,-10.823,24 reported pairs x 14 cells,0.076,0.007
+harLog_c-harLog qlike | K30@2,-12.286,-12.219,24 reported pairs x 14 cells,0.067,0.005
+ewmaLE-ewmaE le2 | K30@3,-7.689,-7.725,24 reported pairs x 14 cells,-0.036,0.005
+ewmaLE-ewmaE qlike | K30@3,8.804,8.767,24 reported pairs x 14 cells,-0.037,0.004
+gesAI-ewmaE airm2 | K30@3,-7.85,-7.873,24 reported pairs x 14 cells,-0.023,0.003
+gesAI-ewmaE qlike | K30@3,8.264,8.225,24 reported pairs x 14 cells,-0.039,0.005
+ewmaE_c-ewmaE airm2 | K30@3,-13.635,-13.706,24 reported pairs x 14 cells,-0.07,0.005
+ewmaE_c-ewmaE qlike | K30@3,5.672,5.661,24 reported pairs x 14 cells,-0.011,0.002
+harLog_bc-harLog qlike | K30@3,-11.026,-10.957,24 reported pairs x 14 cells,0.068,0.006
+harLog_bc-harLog le2 | K30@3,6.852,6.863,24 reported pairs x 14 cells,0.01,0.002
+gesAI_c-ewmaE qlike | K30@3,6.077,6.038,24 reported pairs x 14 cells,-0.039,0.006
+ewmaLE_c-ewmaE qlike | K30@3,6.847,6.804,24 reported pairs x 14 cells,-0.043,0.006
+harLog-ewmaE qlike | K30@3,10.944,10.862,24 reported pairs x 14 cells,-0.083,0.008
+harLog-harE_sh qlike | K30@3,10.636,10.568,24 reported pairs x 14 cells,-0.068,0.006
+harAI-harE_sh qlike | K30@3,10.068,10.006,24 reported pairs x 14 cells,-0.062,0.006
+gesBW-ewmaE qlike | K30@3,7.169,7.155,24 reported pairs x 14 cells,-0.014,0.002
+calDet-ewmaE qlike | K30@3,-3.043,-3.039,24 reported pairs x 14 cells,0.004,0.001
+calE-ewmaE qlike | K30@3,-2.448,-2.446,24 reported pairs x 14 cells,0.002,0.001
+calAI-ewmaE qlike | K30@3,-2.737,-2.729,24 reported pairs x 14 cells,0.008,0.003
+calTr-ewmaE qlike | K30@3,-3.129,-3.115,24 reported pairs x 14 cells,0.013,0.004
+calDet-calE qlike | K30@3,-1.0,-0.953,24 reported pairs x 14 cells,0.047,0.047
+calDet-calAI qlike | K30@3,0.457,0.437,24 reported pairs x 14 cells,-0.02,0.043
+calAI-calE qlike | K30@3,-0.985,-0.942,24 reported pairs x 14 cells,0.044,0.044
+harDRD_log-ewmaE qlike | K30@3,-3.351,-3.348,24 reported pairs x 14 cells,0.003,0.001
+harLog_bv-harLog qlike | K30@3,-12.788,-12.705,24 reported pairs x 14 cells,0.083,0.006
+harLog_c-harLog qlike | K30@3,-14.037,-13.959,24 reported pairs x 14 cells,0.077,0.006
+ewmaLE-ewmaE le2 | K30@5,-10.562,-10.599,24 reported pairs x 14 cells,-0.037,0.003
+ewmaLE-ewmaE qlike | K30@5,10.838,10.817,24 reported pairs x 14 cells,-0.021,0.002
+gesAI-ewmaE airm2 | K30@5,-10.614,-10.629,24 reported pairs x 14 cells,-0.015,0.001
+gesAI-ewmaE qlike | K30@5,11.016,10.98,24 reported pairs x 14 cells,-0.037,0.003
+ewmaE_c-ewmaE airm2 | K30@5,-17.101,-17.161,24 reported pairs x 14 cells,-0.06,0.004
+ewmaE_c-ewmaE qlike | K30@5,7.859,7.852,24 reported pairs x 14 cells,-0.007,0.001
+harLog_bc-harLog qlike | K30@5,-13.453,-13.368,24 reported pairs x 14 cells,0.086,0.006
+harLog_bc-harLog le2 | K30@5,8.636,8.634,24 reported pairs x 14 cells,-0.002,0.0
+gesAI_c-ewmaE qlike | K30@5,7.783,7.745,24 reported pairs x 14 cells,-0.037,0.005
+ewmaLE_c-ewmaE qlike | K30@5,8.149,8.119,24 reported pairs x 14 cells,-0.03,0.004
+harLog-ewmaE qlike | K30@5,13.115,13.026,24 reported pairs x 14 cells,-0.089,0.007
+harLog-harE_sh qlike | K30@5,13.083,12.995,24 reported pairs x 14 cells,-0.088,0.007
+harAI-harE_sh qlike | K30@5,12.202,12.127,24 reported pairs x 14 cells,-0.075,0.006
+gesBW-ewmaE qlike | K30@5,9.841,9.812,24 reported pairs x 14 cells,-0.029,0.003
+calDet-ewmaE qlike | K30@5,-3.086,-3.074,24 reported pairs x 14 cells,0.012,0.004
+calE-ewmaE qlike | K30@5,-2.683,-2.666,24 reported pairs x 14 cells,0.017,0.006
+calAI-ewmaE qlike | K30@5,-2.774,-2.751,24 reported pairs x 14 cells,0.023,0.008
+calTr-ewmaE qlike | K30@5,-3.013,-2.992,24 reported pairs x 14 cells,0.021,0.007
+calDet-calE qlike | K30@5,-0.491,-0.507,24 reported pairs x 14 cells,-0.016,0.033
+calDet-calAI qlike | K30@5,-0.263,-0.311,24 reported pairs x 14 cells,-0.048,0.183
+calAI-calE qlike | K30@5,0.069,0.111,24 reported pairs x 14 cells,0.042,0.605
+harDRD_log-ewmaE qlike | K30@5,-3.531,-3.517,24 reported pairs x 14 cells,0.014,0.004
+harLog_bv-harLog qlike | K30@5,-15.013,-14.916,24 reported pairs x 14 cells,0.098,0.007
+harLog_c-harLog qlike | K30@5,-15.779,-15.681,24 reported pairs x 14 cells,0.098,0.006
